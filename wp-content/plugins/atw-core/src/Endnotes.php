@@ -40,9 +40,10 @@ final class Endnotes
 	}
 
 	/** Takes the collected notes for a post, so they print once. */
-	public static function render( int $post_id ): string
+	public static function render( int $post_id, string $heading_tag = 'h2' ): string
 	{
-		$notes = self::$notes[ $post_id ] ?? array();
+		$notes       = self::$notes[ $post_id ] ?? array();
+		$heading_tag = $heading_tag === 'h3' ? 'h3' : 'h2';
 		unset( self::$notes[ $post_id ] );
 		if ( $notes === array() ) {
 			return '';
@@ -50,7 +51,7 @@ final class Endnotes
 		ob_start();
 		?>
 		<section class="atw-endnotes">
-			<h2 id="<?php echo esc_attr( "atw-notes-heading-{$post_id}" ); ?>"><?php esc_html_e( 'Notes', 'atw-core' ); ?></h2>
+			<<?php echo $heading_tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- h2 or h3 only. ?> id="<?php echo esc_attr( "atw-notes-heading-{$post_id}" ); ?>"><?php esc_html_e( 'Notes', 'atw-core' ); ?></<?php echo $heading_tag; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- h2 or h3 only. ?>>
 			<ol>
 				<?php foreach ( $notes as $index => $note ) : ?>
 					<?php $number = $index + 1; ?>

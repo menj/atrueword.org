@@ -8,7 +8,7 @@ The tagDiv Newspaper parent theme and its plugins are licensed and are not store
 
 | Path | What it is |
 | --- | --- |
-| `wp-content/themes/atw-newspaper-child/` | Child theme for Newspaper 12.7.9: colours, rounded corners and gradients (CSS variables at the top of `style.css`), self-hosted OFL fonts |
+| `wp-content/themes/atw-newspaper-child/` | Child theme for Newspaper 12.7.9: colors, rounded corners and gradients (CSS variables at the top of `style.css`), self-hosted OFL fonts |
 | `wp-content/plugins/atw-core/` | Every ATW feature, theme-independent: claim database, dossiers, papers, endnotes, Cite this, policy documents, satire label, privacy safeguards, draft pages. See its `readme.txt` |
 
 ## Deploying

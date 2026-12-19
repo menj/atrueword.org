@@ -15,7 +15,7 @@ return array(
 		'Statistically Speaking'            => 'Statistical methodology and reproducibility',
 		'History Without the Hysteria'      => 'Historical inquiry',
 		'Anatomy of an Argument'            => 'Logical and evidentiary analysis',
-		'The Basement Dispatch'             => 'Clearly labelled satire',
+		'The Basement Dispatch'             => 'Clearly labeled satire',
 		'The Islamic Intellectual Tradition' => 'Positive exposition of Islamic thought',
 	),
 	'atw_topic' => array( 'Tawhid', 'Jihad', 'Shariah', 'Political Islam', 'Caliphate', 'Dhimmah', 'Ummah', 'Islam and Governance', 'Islam and Civilisation' ),

@@ -23,12 +23,12 @@ return array(
 	array( 'funding-independence', 'Funding & Independence', 'about-us', 'funding.html', false, 'ATW-DOC-007' ),
 	array( 'our-headquarters', 'Our Headquarters', 'about-us', 'headquarters.html', true, '' ),
 
-	array( 'organisation-watch', 'Organisation Watch', '', 'organisation-watch.html', false, '' ),
+	array( 'organization-watch', 'Organization Watch', '', 'organization-watch.html', false, '' ),
 
-	array( 'research-centre', 'Research Centre', '', 'research-centre.html', false, '' ),
-	array( 'claim-database', 'Claim Database', 'research-centre', 'claim-database.html', false, '' ),
-	array( 'bibliography', 'Bibliography', 'research-centre', 'bibliography.html', false, '' ),
-	array( 'glossary', 'Glossary', 'research-centre', 'glossary.html', false, '' ),
+	array( 'research-center', 'Research Center', '', 'research-center.html', false, '' ),
+	array( 'claim-database', 'Claim Database', 'research-center', 'claim-database.html', false, '' ),
+	array( 'bibliography', 'Bibliography', 'research-center', 'bibliography.html', false, '' ),
+	array( 'glossary', 'Glossary', 'research-center', 'glossary.html', false, '' ),
 
 	array( 'transparency', 'Transparency', '', 'transparency.html', false, '' ),
 	array( 'editorial-standards', 'Editorial Standards', 'transparency', 'editorial-standards.html', false, 'ATW-DOC-008' ),

@@ -50,7 +50,7 @@ final class ClaimList
 		ob_start();
 		?>
 		<section class="atw-claim-list">
-			<h2><?php esc_html_e( 'Documented claims', 'atw-core' ); ?></h2>
+			<h2 class="no-toc"><?php esc_html_e( 'Documented claims', 'atw-core' ); ?></h2>
 			<div class="atw-table-scroll"><table>
 				<thead><tr>
 					<th scope="col"><?php esc_html_e( 'Reference', 'atw-core' ); ?></th>
@@ -95,9 +95,9 @@ final class ClaimList
 					<?php endforeach; ?>
 				</select>
 			</label>
-			<label><?php esc_html_e( 'Organisation', 'atw-core' ); ?>
+			<label><?php esc_html_e( 'Organization', 'atw-core' ); ?>
 				<select name="atw_org">
-					<option value=""><?php esc_html_e( 'All organisations', 'atw-core' ); ?></option>
+					<option value=""><?php esc_html_e( 'All organizations', 'atw-core' ); ?></option>
 					<?php foreach ( $org_ids as $id ) : ?>
 						<option value="<?php echo esc_attr( (string) $id ); ?>" <?php selected( $org_id, $id ); ?>><?php echo esc_html( get_the_title( $id ) ); ?></option>
 					<?php endforeach; ?>

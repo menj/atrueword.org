@@ -15,7 +15,7 @@ final class Cli
 	 * ## OPTIONS
 	 *
 	 * [--what=<what>]
-	 * : terms, pages, organisations or all.
+	 * : terms, pages, organizations or all.
 	 * ---
 	 * default: all
 	 * ---
@@ -32,7 +32,7 @@ final class Cli
 		if ( $what === 'pages' || $what === 'all' ) {
 			$this->report( 'Pages', Seeder::pages() );
 		}
-		if ( $what === 'organisations' || $what === 'all' ) {
+		if ( in_array( $what, array( 'organizations', 'organisations', 'all' ), true ) ) {
 			$this->report( 'Organisations', Seeder::organisations() );
 		}
 		\WP_CLI::success( 'Done. Everything created is a draft.' );

@@ -46,7 +46,7 @@ final class Setup
 		<div class="wrap">
 			<h1><?php esc_html_e( 'ATW Core', 'atw-core' ); ?></h1>
 			<?php if ( $seeded !== '' ) : ?>
-				<div class="notice notice-success"><p><?php echo esc_html( sprintf( /* translators: %s: what was created */ __( 'Done: %s. Existing items were left unchanged.', 'atw-core' ), $seeded === 'pages' ? __( 'draft pages created', 'atw-core' ) : __( 'draft organisation dossiers created', 'atw-core' ) ) ); ?></p></div>
+				<div class="notice notice-success"><p><?php echo esc_html( sprintf( /* translators: %s: what was created */ __( 'Done: %s. Existing items were left unchanged.', 'atw-core' ), $seeded === 'pages' ? __( 'draft pages created', 'atw-core' ) : __( 'draft organization dossiers created', 'atw-core' ) ) ); ?></p></div>
 			<?php endif; ?>
 
 			<form method="post" action="options.php">
@@ -76,7 +76,7 @@ final class Setup
 					<tr>
 						<th scope="row"><label for="atw_satire_category"><?php esc_html_e( 'Satire category slug', 'atw-core' ); ?></label></th>
 						<td><input type="text" id="atw_satire_category" class="regular-text" name="<?php echo esc_attr( Settings::OPTION . '[satire_category]' ); ?>" value="<?php echo esc_attr( Settings::text( 'satire_category' ) ); ?>" />
-						<p class="description"><?php esc_html_e( 'Posts in this category and its sub-categories are labelled as satire.', 'atw-core' ); ?></p></td>
+						<p class="description"><?php esc_html_e( 'Posts in this category and its sub-categories are labeled as satire.', 'atw-core' ); ?></p></td>
 					</tr>
 				</tbody></table>
 				<?php submit_button(); ?>
@@ -85,7 +85,7 @@ final class Setup
 			<h2><?php esc_html_e( 'Starter content', 'atw-core' ); ?></h2>
 			<p><?php esc_html_e( 'Creates drafts only. Nothing is published, and anything that already exists is skipped.', 'atw-core' ); ?></p>
 			<?php self::seedButton( 'pages', __( 'Create draft pages (charter, policies, satire)', 'atw-core' ) ); ?>
-			<?php self::seedButton( 'organisations', __( 'Create draft organisation dossiers from the monitoring register', 'atw-core' ) ); ?>
+			<?php self::seedButton( 'organisations', __( 'Create draft organization dossiers from the monitoring register', 'atw-core' ) ); ?>
 		</div>
 		<?php
 	}

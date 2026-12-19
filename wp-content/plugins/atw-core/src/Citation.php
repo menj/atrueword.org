@@ -38,7 +38,8 @@ final class Citation
 		if ( $ref !== '' ) {
 			$parts[] = $ref . ',';
 		}
-		$parts[] = get_post_time( 'j F Y', true, $post_id ) . '.';
+		// US style (Chicago): "December 19, 2026."
+		$parts[] = get_post_time( 'F j, Y', true, $post_id ) . '.';
 		$parts[] = (string) get_permalink( $post_id );
 		return implode( ' ', $parts );
 	}
@@ -49,14 +50,23 @@ final class Citation
 		if ( $post_id < 1 || is_feed() || doing_filter( 'get_the_excerpt' ) || ! is_singular() || (int) get_queried_object_id() !== $post_id || ! self::appliesTo( $post_id ) ) {
 			return $content;
 		}
+		// Claims show the citation in the report sidebar instead.
+		if ( get_post_type( $post_id ) === ContentTypes::CLAIM ) {
+			return $content;
+		}
+		return $content . self::box( $post_id );
+	}
+
+	public static function box( int $post_id ): string
+	{
 		ob_start();
 		?>
 		<aside class="atw-cite" aria-labelledby="atw-cite-heading-<?php echo esc_attr( (string) $post_id ); ?>">
-			<h2 id="atw-cite-heading-<?php echo esc_attr( (string) $post_id ); ?>"><?php esc_html_e( 'Cite this', 'atw-core' ); ?></h2>
+			<h2 class="no-toc" id="atw-cite-heading-<?php echo esc_attr( (string) $post_id ); ?>"><?php esc_html_e( 'Cite this', 'atw-core' ); ?></h2>
 			<p class="atw-cite__text"><?php echo esc_html( self::text( $post_id ) ); ?></p>
 			<button type="button" class="atw-cite__copy" data-atw-copy hidden><?php esc_html_e( 'Copy citation', 'atw-core' ); ?></button>
 		</aside>
 		<?php
-		return $content . (string) ob_get_clean();
+		return (string) ob_get_clean();
 	}
 }

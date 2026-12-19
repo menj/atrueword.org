@@ -1,8 +1,8 @@
 /*
 Theme Name:   ATW Newspaper Child
-Description:  A True Word styling for the Newspaper theme: palette and self-hosted fonts. Satire uses the same palette, marked only by a small label. Features live in the ATW Core plugin.
+Description:  A True Word styling for the Newspaper theme: navy and action-blue palette, Source Serif 4 and Montserrat (self-hosted), rounded panels and the Libre Franklin wordmark. Satire uses the same palette, marked only by a small label. Features live in the ATW Core plugin.
 Template:     Newspaper
-Version: 0.1.1
+Version: 0.2.0
 Requires PHP: 8.2
 Author:       ATW Editorial Desk
 Text Domain:  atw-newspaper-child
@@ -10,35 +10,45 @@ License:      GPL-2.0-or-later
 */
 
 /*
- * Palette and type from the ATW design direction. The plugin's components
- * read the same custom properties, so changing a value here restyles both.
- * Newspaper's Theme Panel colour and font settings should match these
+ * Approved ATW style (December 2026). The plugin's components read the same
+ * custom properties, so changing a value here restyles both. Red is kept for
+ * buttons, claim IDs and the corrections count; links and labels use action blue.
+ * Newspaper's Theme Panel color and font settings should match these
  * (see the setup guide); this file is the fallback and the source of truth.
  */
 :root {
-	/* INTERIM values (American think-tank direction: navy, white, red accent).
-	   Final palette and type come from the design thread; change them here only. */
-	--atw-primary: #0b2545;
-	--atw-primary-deep: #061a33;
-	--atw-accent: #b22234;
-	--atw-accent-text: #9b1c2c;
-	--atw-surface: #f4f6f9;
+	--atw-primary: #0a1f44;
+	--atw-primary-deep: #06162f;
+	--atw-action: #0a6ebd;
+	--atw-accent: #b31b1b;
+	--atw-accent-text: #b31b1b;
+	--atw-on-navy: #7fc4ec;
+	--atw-on-navy-soft: #a9c1e3;
+	--atw-on-navy-text: #dce4f0;
+	--atw-surface: #f3f5f8;
 	--atw-paper: #ffffff;
-		--atw-text: #1b1f24;
-	--atw-muted: #5c6670;
-	--atw-radius: 10px;
-	--atw-radius-sm: 6px;
+	--atw-tint: #eaf1f7;
+	--atw-text: #2a2a2a;
+	--atw-heading: #06162f;
+	--atw-muted: #4b5b66;
+	--atw-rule: #c9d3dc;
+	--atw-rule-soft: #e1e7ec;
+	--atw-radius: 14px;
+	--atw-radius-panel: 16px;
+	--atw-radius-sm: 8px;
 	--atw-radius-pill: 999px;
-	--atw-gradient-primary: linear-gradient(135deg, #0b2545 0%, #13315c 55%, #1d4e89 100%);
-	--atw-gradient-accent: linear-gradient(135deg, #b22234 0%, #d43a4b 100%);
-	--atw-gradient-surface: linear-gradient(180deg, #ffffff 0%, #f4f6f9 100%);
-	--atw-rule: #d9dee5;
-	--atw-display: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--atw-shadow: 0 1px 2px rgba(10, 31, 68, .06), 0 4px 16px rgba(10, 31, 68, .06);
+	--atw-gradient-primary: linear-gradient(135deg, #0a1f44 0%, #123268 55%, #1b4f8f 100%);
+	--atw-gradient-deep: linear-gradient(160deg, #0a1f44 0%, #06162f 100%);
+	--atw-gradient-accent: linear-gradient(135deg, #c62828 0%, #8e1414 100%);
+	--atw-hero-overlay: linear-gradient(90deg, rgba(6, 26, 51, .94) 0%, rgba(11, 37, 69, .80) 45%, rgba(11, 37, 69, .30) 100%);
+	/* Headlines and body: Source Serif 4. Interface, labels, menus: Montserrat. */
+	--atw-serif: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
+	--atw-display: var(--atw-serif);
+	--atw-sans: "Montserrat Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--atw-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 	/* English wordmark "A TRUE WORD" only (header and footer name). */
 	--atw-wordmark: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
-	--atw-serif: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
-	--atw-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-	--atw-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 	--atw-arabic-font: "Amiri", "Noto Naskh Arabic", serif;
 	--atw-arabic-long: "Noto Naskh Arabic", "Amiri", serif;
 }
@@ -55,7 +65,7 @@ body {
 	font-family: var(--atw-arabic-long);
 }
 
-/* Long-form reading: 19px serif with generous leading, on a white panel. */
+/* Long-form reading: 19px serif, line-height 1.7. */
 .td-post-content,
 .tdb_single_content .tdb-block-inner,
 .td-page-content {
@@ -71,15 +81,16 @@ body {
 	line-height: inherit;
 }
 
+/* Headlines: Source Serif 4 at 600. */
 h1, h2, h3, h4, h5, h6,
 .entry-title,
 .td-module-title,
 .tdb-title-text,
 .td-page-title {
 	font-family: var(--atw-display);
-	color: var(--atw-text);
-	font-weight: 700;
-	letter-spacing: 0;
+	color: var(--atw-heading);
+	font-weight: 600;
+	letter-spacing: -.005em;
 }
 
 .td-module-title a,
@@ -93,10 +104,10 @@ a {
 
 a:hover,
 a:focus {
-	color: var(--atw-accent-text);
+	color: var(--atw-action);
 }
 
-/* Interface text: menus, meta, labels, dates. */
+/* Interface text: menus, meta, labels, dates, buttons, forms. */
 .sf-menu,
 .td-header-menu-wrap,
 .td-post-date,
@@ -106,10 +117,13 @@ a:focus {
 .td-category a,
 .td-author-name,
 .td-crumb-container,
+.tdb-breadcrumbs,
 .td-pulldown-filter-list,
 .tdb-menu,
 .td-footer-wrapper,
 .td-sub-footer-container,
+.td-block-title,
+.tdb-block-title,
 button,
 input,
 select,
@@ -117,61 +131,241 @@ textarea {
 	font-family: var(--atw-sans);
 }
 
-/* Section labels on cards: gold text on ivory, never a bright pill. */
+/* Labels and kickers: Montserrat, uppercase, 0.14em tracking, action blue. */
 .td-post-category,
 .tdb-entry-category {
+	padding: 0;
 	background-color: transparent;
-	color: var(--atw-accent-text);
-	border: 1px solid var(--atw-accent);
+	border: 0;
+	color: var(--atw-action);
+	font-size: 12px;
+	font-weight: 700;
+	letter-spacing: .14em;
 	text-transform: uppercase;
-	letter-spacing: .06em;
-	font-weight: 600;
 }
 
-/* Header and footer in forest green with a thin gold rule. */
+.td-block-title,
+.tdb-block-title,
+.block-title {
+	font-weight: 800;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+	color: var(--atw-primary);
+}
+
+.td-post-date,
+.td-module-meta-info,
+.td-author-name,
+.td-crumb-container,
+.tdb-breadcrumbs {
+	color: var(--atw-muted);
+}
+
+/* ---------- Utility bar, header and menu ----------
+   Navy utility bar on top (dateline, Editorial Standards, Corrections Register,
+   Right of Reply), then a white header with a 1px rule and a 3px navy rule.
+   Classes .atw-utility and .atw-header let Composer header rows opt in too. */
+.td-header-top-menu-full,
+.atw-utility {
+	background: var(--atw-primary-deep);
+	color: var(--atw-on-navy-text);
+	font-family: var(--atw-sans);
+	font-size: 13px;
+}
+
+.td-header-top-menu-full a,
+.atw-utility a {
+	color: var(--atw-on-navy-text);
+}
+
+.td-header-top-menu-full a:hover,
+.atw-utility a:hover {
+	color: #fff;
+}
+
 .td-header-wrap .td-header-menu-wrap-full,
 .td-header-wrap .td-header-menu-wrap,
-.td-footer-wrapper,
-.td-sub-footer-container {
-	background-color: var(--atw-primary);
+.td-header-wrap .td-header-main-menu,
+.atw-header {
+	background: var(--atw-paper);
 }
 
-.td-header-wrap .td-header-menu-wrap-full {
-	border-bottom: 2px solid var(--atw-accent);
+.td-header-wrap .td-header-menu-wrap-full,
+.atw-header {
+	border-bottom: 1px solid var(--atw-rule);
+	box-shadow: 0 3px 0 var(--atw-primary);
 }
 
+.td-header-wrap .sf-menu > li > a,
+.tdb-menu > li > a,
+.tdb-menu .tdb-menu-item-text {
+	color: var(--atw-primary);
+	font-family: var(--atw-sans);
+	font-size: 15px;
+	font-weight: 600;
+	text-transform: none;
+	letter-spacing: 0;
+}
+
+.td-header-wrap .sf-menu > li > a:hover,
+.td-header-wrap .sf-menu > .current-menu-item > a,
+.tdb-menu > li > a:hover {
+	color: var(--atw-action);
+}
+
+/* "In Focus" strip under the menu: place [atw_topic_pills] in a row with this class. */
+.atw-focus-band {
+	background: var(--atw-surface);
+	border-bottom: 1px solid var(--atw-rule-soft);
+}
+
+/* Section hero: a full-width photo under a navy overlay (Composer row class "atw-hero"). */
+.atw-hero {
+	position: relative;
+	isolation: isolate;
+	color: #fff;
+}
+
+.atw-hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+	background: var(--atw-hero-overlay);
+	pointer-events: none;
+}
+
+.atw-hero h1,
+.atw-hero h2,
+.atw-hero .tdb-title-text {
+	color: #fff;
+}
+
+.atw-hero .atw-kicker {
+	color: var(--atw-on-navy);
+}
+
+/* ---------- Footer ---------- */
 .td-footer-wrapper,
-.td-footer-wrapper a,
 .td-sub-footer-container,
-.td-sub-footer-container a {
-	color: var(--atw-surface);
+.atw-footer {
+	background: var(--atw-gradient-deep);
+	color: var(--atw-on-navy-text);
+	font-family: var(--atw-sans);
 }
 
-/* Buttons. */
+.td-footer-wrapper a,
+.td-sub-footer-container a,
+.atw-footer a {
+	color: var(--atw-on-navy-text);
+}
+
+.td-footer-wrapper a:hover,
+.td-sub-footer-container a:hover,
+.atw-footer a:hover {
+	color: #fff;
+}
+
+.td-footer-wrapper .block-title,
+.td-footer-wrapper .td-block-title {
+	color: #fff;
+}
+
+/* ---------- Cards ---------- */
+.td_module_wrap .td-module-container,
+.atw-card {
+	background: var(--atw-paper);
+	border-radius: var(--atw-radius);
+	box-shadow: var(--atw-shadow);
+}
+
+.td-module-thumb,
+.td-module-thumb img,
+.td-image-wrap,
+.entry-thumb,
+.td-post-featured-image img {
+	border-radius: var(--atw-radius);
+}
+
+/* Cards: only the title is a link and only the title reacts on hover. */
+.td-module-title a,
+.entry-title a,
+.tdb-title-text a {
+	text-decoration: none;
+	transition: color .15s ease;
+}
+
+.td-module-title a:hover,
+.td-module-title a:focus-visible,
+.entry-title a:hover,
+.entry-title a:focus-visible,
+.tdb-title-text a:hover,
+.tdb-title-text a:focus-visible {
+	color: var(--atw-action);
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: .15em;
+}
+
+/* Category, series, author and date in cards: plain text, not links. Newspaper
+   prints them as links, so they are made inert here (and by js/card-labels.js
+   for keyboard users) rather than in its templates. */
+.td-module-container .td-post-category,
+.td-module-container .td-module-meta-info a,
+.td_module_wrap .td-post-category,
+.td_module_wrap .td-module-meta-info a,
+.td-module-container .td-post-author-name a,
+.td_module_wrap .td-post-author-name a {
+	pointer-events: none;
+	cursor: default;
+	text-decoration: none;
+}
+
+.td-module-container .td-post-category:hover,
+.td_module_wrap .td-post-category:hover {
+	background-color: transparent;
+	color: var(--atw-action);
+}
+
+/* ---------- Buttons and forms: red, 8px corners ---------- */
 .td-load-more-wrap a,
 .td_ajax_load_more_js,
 input[type="submit"],
 button[type="submit"],
 .tdm-btn {
-	background-color: var(--atw-primary);
-	border-color: var(--atw-primary);
+	background: var(--atw-gradient-accent);
+	border: 0;
+	border-radius: var(--atw-radius-sm);
 	color: #fff;
+	font-family: var(--atw-sans);
+	font-weight: 700;
 }
 
 .td-load-more-wrap a:hover,
 input[type="submit"]:hover,
 button[type="submit"]:hover,
 .tdm-btn:hover {
-	background-color: var(--atw-primary-deep);
+	background: #8e1414;
+	color: #fff;
 }
 
-/* Quotations: scholarly block quotes, not Newspaper's large centred pull quotes. */
+input[type="text"],
+input[type="email"],
+input[type="search"],
+select,
+textarea {
+	border-radius: var(--atw-radius-sm);
+	border-color: var(--atw-rule);
+}
+
+/* ---------- Quotations: scholarly block quotes, not Newspaper's large centered pull quotes ---------- */
 .tagdiv-type blockquote,
 .td-post-content blockquote {
 	margin: 1.5em 0;
-	padding: .75em 1.25em;
-	border-left: 3px solid var(--atw-accent);
-	background-color: var(--atw-surface);
+	padding: .9em 1.4em;
+	border-left: 3px solid var(--atw-action);
+	border-radius: 0 var(--atw-radius) var(--atw-radius) 0;
+	background-color: var(--atw-paper);
 	text-align: left;
 	font-style: normal;
 }
@@ -194,61 +388,60 @@ button[type="submit"]:hover,
 	font-family: var(--atw-mono);
 }
 
-/* Visible keyboard focus everywhere. */
+/* ---------- Focus ---------- */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
-select:focus-visible {
-	outline: 2px solid var(--atw-accent);
+select:focus-visible,
+summary:focus-visible {
+	outline: 2px solid var(--atw-action);
 	outline-offset: 2px;
 }
 
-/* Red on navy is too faint, so the dark header and footer get a white ring instead. */
-.td-header-wrap .td-header-menu-wrap-full :focus-visible,
+/* Blue on navy is too faint, so dark areas get a white ring instead. */
+.td-header-top-menu-full :focus-visible,
+.atw-utility :focus-visible,
+.atw-hero :focus-visible,
 .td-footer-wrapper :focus-visible,
-.td-sub-footer-container :focus-visible {
+.td-sub-footer-container :focus-visible,
+.atw-footer :focus-visible,
+.atw-more :focus-visible,
+.atw-report__reply :focus-visible,
+.atw-panel__head :focus-visible {
 	outline-color: #fff;
 }
 
-/* Satire: same palette as everything else. The plugin adds one small SATIRE label per item; card category labels already say Satire, so cards get no extra stamp. */
-
-/* ---------- Cards: only the title is a link and only the title reacts on hover ---------- */
-.td-module-title a,
-.entry-title a,
-.tdb-title-text a {
-	text-decoration: none;
-	transition: color .15s ease;
+/* ---------- Wordmark: "A TRUE WORD" in Libre Franklin ----------
+   Header: 800, uppercase, 0.08em tracking. Footer name: 700.
+   The Arabic mark beside it uses --atw-logo-font (set below when the logo font is installed). */
+.td-logo-text,
+.td-logo-text-container .td-logo-text,
+.tdb-logo-text-title,
+.atw-wordmark {
+	font-family: var(--atw-wordmark);
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: .08em;
+	color: var(--atw-primary);
 }
 
-.td-module-title a:hover,
-.td-module-title a:focus-visible,
-.entry-title a:hover,
-.entry-title a:focus-visible,
-.tdb-title-text a:hover,
-.tdb-title-text a:focus-visible {
-	color: var(--atw-accent);
-	text-decoration: underline;
-	text-decoration-thickness: 2px;
-	text-underline-offset: .15em;
+.td-footer-wrapper .td-logo-text,
+.td-footer-wrapper .tdb-logo-text-title,
+.td-footer-wrapper .atw-wordmark,
+.tdc-footer-wrap .tdb-logo-text-title,
+.atw-footer .atw-wordmark {
+	font-weight: 700;
+	color: var(--atw-surface);
 }
 
-/* Category, series, author and date in cards: plain text, not links. Newspaper
-   prints them as links, so they are made inert here rather than in its templates. */
-.td-module-container .td-post-category,
-.td-module-container .td-module-meta-info a,
-.td_module_wrap .td-post-category,
-.td_module_wrap .td-module-meta-info a,
-.td-module-container .td-post-author-name a,
-.td_module_wrap .td-post-author-name a {
-	pointer-events: none;
-	cursor: default;
-	text-decoration: none;
-}
-
-.td-module-container .td-post-category:hover,
-.td_module_wrap .td-post-category:hover {
-	background-color: transparent;
-	color: var(--atw-accent-text);
+.td-logo-text-container .td-tagline-text,
+.tdb-logo-text-tagline {
+	font-family: var(--atw-sans);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: .16em;
+	text-transform: uppercase;
+	color: var(--atw-muted);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -257,75 +450,38 @@ select:focus-visible {
 	.tdb-title-text a {
 		transition: none;
 	}
-}
 
-/* ---------- Rounded corners and gradients (interim, pending mock-ups) ---------- */
-.td-header-wrap .td-header-menu-wrap-full,
-.td-footer-wrapper {
-	background: var(--atw-gradient-primary);
-}
-
-.td-header-wrap .td-header-menu-wrap-full {
-	border-bottom: 3px solid transparent;
-	border-image: var(--atw-gradient-accent) 1;
-}
-
-.td-module-thumb,
-.td-module-thumb img,
-.td-image-wrap,
-.entry-thumb,
-.td-post-featured-image img,
-.td_module_wrap .td-module-container {
-	border-radius: var(--atw-radius);
-}
-
-.td-load-more-wrap a,
-input[type="submit"],
-button[type="submit"],
-.tdm-btn {
-	background: var(--atw-gradient-primary);
-	border-radius: var(--atw-radius-pill);
-}
-
-input[type="text"],
-input[type="email"],
-input[type="search"],
-select,
-textarea {
-	border-radius: var(--atw-radius-sm);
-}
-
-.td-post-category,
-.tdb-entry-category {
-	border-radius: var(--atw-radius-pill);
-}
-
-.tagdiv-type blockquote,
-.td-post-content blockquote {
-	border-radius: 0 var(--atw-radius) var(--atw-radius) 0;
-}
-
-@media (prefers-reduced-motion: reduce) {
 	* {
 		scroll-behavior: auto !important;
 	}
 }
 
-/* ---------- Wordmark: "A TRUE WORD" in Libre Franklin ----------
-   Header: 800, uppercase, 0.08em tracking. Footer name: 700.
-   The Arabic mark beside it keeps --atw-arabic-font (narm only in the logo image). */
-.td-logo-text,
-.tdb-logo-text-title,
-.atw-wordmark {
-	font-family: var(--atw-wordmark);
-	font-weight: 800;
-	text-transform: uppercase;
-	letter-spacing: .08em;
+/* --------------------------------------------------------------------------
+   Claims: the ATW Core report already shows the reference, dates and
+   "Prepared by" line, so the theme's own meta line and author box would
+   repeat them.
+   -------------------------------------------------------------------------- */
+.single-atw_claim .td-post-header .td-module-meta-info,
+.single-atw_claim .author-box-wrap {
+	display: none;
 }
 
-.td-footer-wrapper .td-logo-text,
-.td-footer-wrapper .tdb-logo-text-title,
-.td-footer-wrapper .atw-wordmark,
-.tdc-footer-wrap .tdb-logo-text-title {
+/* Category tags in a post header: plain labels, same as on cards. */
+.td-category .entry-category a {
+	padding: 0;
+	margin-right: 1em;
+	background: transparent;
+	color: var(--atw-action);
+	font-size: 12px;
 	font-weight: 700;
+	letter-spacing: .14em;
+	text-transform: uppercase;
+}
+.td-category .entry-category a:hover { background: transparent; color: var(--atw-action); }
+/* View counts are switched off in functions.php; this hides any left in custom templates. */
+.td-post-views, .tdb-post-views { display: none; }
+
+/* Phones: Newspaper paints the menu row with --td_mobile_menu_color (dark gray by default). */
+:root {
+	--td_mobile_menu_color: #0a1f44;
 }
