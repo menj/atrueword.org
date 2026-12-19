@@ -15,15 +15,16 @@ final class Modules
 {
 	public static function load(): void
 	{
-		require_once PLUGIN_DIR . '/modules/wp-toc/wp-toc.php';
-		require_once PLUGIN_DIR . '/modules/read-more-gate/read-more-gate.php';
-
 		add_filter( 'wp_toc_auto_insert', array( self::class, 'tocSettings' ) );
 		// Before the plugin appends Notes (19) and Cite this (30), so the contents
 		// list covers the article itself and not those boxes.
 		add_filter( 'wp_toc_content_filter_priority', static fn (): int => 15 );
 		add_filter( 'menj_rmf_applies', array( self::class, 'gateApplies' ), 10, 2 );
 		add_filter( 'default_option_menj_rmf_settings', array( self::class, 'gateDefaults' ) );
+
+		// Filters first: WP TOC reads its priority filter while it loads.
+		require_once PLUGIN_DIR . '/modules/wp-toc/wp-toc.php';
+		require_once PLUGIN_DIR . '/modules/read-more-gate/read-more-gate.php';
 	}
 
 	/**

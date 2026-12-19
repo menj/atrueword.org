@@ -23,6 +23,7 @@ final class ContentTypes
 	public static function register(): void
 	{
 		add_action( 'init', array( self::class, 'registerTypes' ) );
+		add_action( 'template_redirect', array( self::class, 'redirectBritishPaths' ) );
 	}
 
 	/** @return list<string> */
@@ -96,5 +97,32 @@ final class ContentTypes
 				'supports'      => $supports,
 			)
 		);
+	}
+
+	/**
+	 * Addresses from before the switch to US English (0.1.x) answer with a
+	 * permanent redirect instead of a 404, so old links and bookmarks keep
+	 * working. Only runs when WordPress found nothing at the old address.
+	 */
+	public static function redirectBritishPaths(): void
+	{
+		if ( ! is_404() ) {
+			return;
+		}
+		$path = (string) wp_parse_url( home_url( add_query_arg( array() ) ), PHP_URL_PATH );
+		$home = rtrim( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ), '/' );
+		$rest = substr( $path, strlen( $home ) );
+		$map  = array(
+			'/organisations/'      => '/organizations/',
+			'/organisation-watch/' => '/organization-watch/',
+			'/research-centre/'    => '/research-center/',
+		);
+		foreach ( $map as $old => $new ) {
+			if ( str_starts_with( $rest . ( str_ends_with( $rest, '/' ) ? '' : '/' ), $old ) ) {
+				$target = $new . substr( $rest, strlen( rtrim( $old, '/' ) ) + 1 );
+				wp_safe_redirect( home_url( $target ), 301 );
+				exit;
+			}
+		}
 	}
 }
