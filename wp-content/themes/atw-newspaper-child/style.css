@@ -221,7 +221,9 @@ select:focus-visible {
 .td-module-title a:hover,
 .td-module-title a:focus-visible,
 .entry-title a:hover,
-.entry-title a:focus-visible {
+.entry-title a:focus-visible,
+.tdb-title-text a:hover,
+.tdb-title-text a:focus-visible {
 	color: var(--atw-accent);
 	text-decoration: underline;
 	text-decoration-thickness: 2px;
