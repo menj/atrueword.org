@@ -1,16 +1,17 @@
 === ATW Core ===
 Requires at least: 6.5
 Requires PHP: 8.2
-Stable tag: 0.1.0
-License: GPL-3.0-or-later (bundles WP TOC, GPL-3.0-or-later; see modules/README.md)
+Stable tag: 0.3.0
+License: GPL-3.0-or-later (bundles WP TOC, Read More Gate and commons-image-dl; see modules/README.md)
 
 Claim database, organization dossiers, policy documents, satire labeling and privacy safeguards for A True Word. Theme-independent.
 
 == Setup ==
-1. Activate. Categories, series and topics are created automatically.
-2. Settings > ATW Core: review the privacy safeguards (all on by default), then use the two buttons to create the draft pages and draft organization dossiers. Nothing is published.
+1. Activate. Categories, series, topics, draft pages, draft organization dossiers and a draft front page are created from the JSON seed files in content/seed/ (see content/seed/README.md).
+2. Settings > ATW Core: review the privacy safeguards (all on by default). Publish the "Home" page and it becomes the front page.
 3. Settings > General: set Timezone to UTC and Date Format to "F j, Y".
-WP-CLI: wp atw seed [--what=terms|pages|organizations|all]
+Content is kept up to date from the seed files automatically; edits made in WordPress are never overwritten.
+WP-CLI: wp atw seed [--dry-run] [--force]    wp atw images [--limit=10] [--retry-failed]
 
 == Content types ==
 Claims (/claims/atw-cspii-0001/), Organizations, Commentators, Primary Sources, Research Papers.
@@ -27,6 +28,9 @@ The claim excerpt is shown as the "Short answer" box.
 [atw_corrections_register]                  every public revision note, newest first
 [atw_microcopy key="footer"]                satirical microcopy (footer, contact, error_404, newsletter, corrections, ...)
 [atw_epigraph]                              the epigraph in Arabic and English, unattributed
+[atw_homepage]                              the whole front page (lead, cards, series, commentary, updates, satire, sidebar)
+[atw_lead] [atw_cards] [atw_series_cards] [atw_feature] [atw_satire_card]   its parts, for page builders
+[atw_image_credits]                         author, license and source of every Commons photo in use
 
 == Styling ==
 Colors and fonts are CSS custom properties (--atw-primary, --atw-accent, --atw-surface, --atw-text, --atw-display, --atw-serif, --atw-sans ...). Override them in the child theme.

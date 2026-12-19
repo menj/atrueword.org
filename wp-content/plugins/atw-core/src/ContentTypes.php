@@ -34,7 +34,7 @@ final class ContentTypes
 
 	public static function registerTypes(): void
 	{
-		self::registerType( self::CLAIM, 'claims', __( 'Claims', 'atw-core' ), __( 'Claim', 'atw-core' ), 'dashicons-search', array( 'title', 'editor', 'excerpt', 'revisions' ) );
+		self::registerType( self::CLAIM, 'claims', __( 'Claims', 'atw-core' ), __( 'Claim', 'atw-core' ), 'dashicons-search', array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions' ) );
 		self::registerType( self::ORGANISATION, 'organizations', __( 'Organizations', 'atw-core' ), __( 'Organization', 'atw-core' ), 'dashicons-building', array( 'title', 'editor', 'excerpt', 'thumbnail', 'revisions' ) );
 		self::registerType( self::COMMENTATOR, 'commentators', __( 'Commentators', 'atw-core' ), __( 'Commentator', 'atw-core' ), 'dashicons-megaphone', array( 'title', 'editor', 'excerpt', 'revisions' ) );
 		self::registerType( self::SOURCE, 'primary-sources', __( 'Primary Sources', 'atw-core' ), __( 'Primary Source', 'atw-core' ), 'dashicons-book-alt', array( 'title', 'editor', 'excerpt', 'revisions' ) );

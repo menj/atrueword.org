@@ -2,7 +2,7 @@
 Theme Name:   ATW Newspaper Child
 Description:  A True Word styling for the Newspaper theme: navy and action-blue palette, Source Serif 4 and Montserrat (self-hosted), rounded panels and the Libre Franklin wordmark. Satire uses the same palette, marked only by a small label. Features live in the ATW Core plugin.
 Template:     Newspaper
-Version: 0.2.0
+Version: 0.3.0
 Requires PHP: 8.2
 Author:       ATW Editorial Desk
 Text Domain:  atw-newspaper-child
@@ -485,3 +485,6 @@ summary:focus-visible {
 :root {
 	--td_mobile_menu_color: #0a1f44;
 }
+
+/* Full-width template (front page). */
+.atw-full { padding-top: 24px; padding-bottom: 48px; }

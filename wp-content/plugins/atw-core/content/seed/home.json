@@ -1,0 +1,22 @@
+{
+    "version": 1,
+    "items": [
+        {
+            "key": "page:home",
+            "type": "page",
+            "slug": "home",
+            "title": "Home",
+            "content": "[atw_homepage]",
+            "template": "page-atw-full.php",
+            "front_page": true
+        },
+        {
+            "key": "page:image-credits",
+            "type": "page",
+            "slug": "image-credits",
+            "title": "Image Credits",
+            "parent": "page:transparency",
+            "content": "<p>Photographs on this site come from Wikimedia Commons and keep their own licenses. Each is listed here with its author, license and source page.</p>\n\n[atw_image_credits]"
+        }
+    ]
+}

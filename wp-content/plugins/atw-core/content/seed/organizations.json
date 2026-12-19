@@ -1,0 +1,161 @@
+{
+    "version": 1,
+    "items": [
+        {
+            "key": "organization:jw",
+            "type": "atw_organisation",
+            "slug": "jihad-watch",
+            "title": "Jihad Watch",
+            "meta": {
+                "abbreviation": "JW",
+                "website": "https://www.jihadwatch.org/",
+                "focus": "Qur’anic interpretation and jihad"
+            }
+        },
+        {
+            "key": "organization:cspii",
+            "type": "atw_organisation",
+            "slug": "center-for-the-study-of-political-islam-international",
+            "title": "Center for the Study of Political Islam International",
+            "meta": {
+                "abbreviation": "CSPII",
+                "website": "https://www.cspii.org/",
+                "focus": "Statistical and textual methodology"
+            }
+        },
+        {
+            "key": "organization:memri",
+            "type": "atw_organisation",
+            "slug": "middle-east-media-research-institute",
+            "title": "Middle East Media Research Institute",
+            "meta": {
+                "abbreviation": "MEMRI",
+                "website": "https://www.memri.org/",
+                "focus": "Translation accuracy and editorial selection"
+            }
+        },
+        {
+            "key": "organization:mef",
+            "type": "atw_organisation",
+            "slug": "middle-east-forum",
+            "title": "Middle East Forum",
+            "meta": {
+                "abbreviation": "MEF",
+                "website": "https://www.meforum.org/",
+                "focus": "Political Islam and policy arguments"
+            }
+        },
+        {
+            "key": "organization:cspi",
+            "type": "atw_organisation",
+            "slug": "center-for-the-study-of-political-islam",
+            "title": "Center for the Study of Political Islam",
+            "meta": {
+                "abbreviation": "CSPI",
+                "website": "https://www.politicalislam.com/",
+                "focus": "Political Islam and Islamic doctrine"
+            }
+        },
+        {
+            "key": "organization:idi",
+            "type": "atw_organisation",
+            "slug": "ideological-defense-institute",
+            "title": "Ideological Defense Institute",
+            "meta": {
+                "abbreviation": "IDI",
+                "website": "https://idicenter.org/",
+                "focus": "Ideological frameworks and Islamic doctrine"
+            }
+        },
+        {
+            "key": "organization:gi",
+            "type": "atw_organisation",
+            "slug": "gatestone-institute",
+            "title": "Gatestone Institute",
+            "meta": {
+                "abbreviation": "GI",
+                "website": "https://www.gatestoneinstitute.org/"
+            }
+        },
+        {
+            "key": "organization:csp",
+            "type": "atw_organisation",
+            "slug": "center-for-security-policy",
+            "title": "Center for Security Policy",
+            "meta": {
+                "abbreviation": "CSP",
+                "website": "https://centerforsecuritypolicy.org/"
+            }
+        },
+        {
+            "key": "organization:act",
+            "type": "atw_organisation",
+            "slug": "act-for-america",
+            "title": "ACT for America",
+            "meta": {
+                "abbreviation": "ACT",
+                "website": "https://www.actforamerica.org/"
+            }
+        },
+        {
+            "key": "organization:cp",
+            "type": "atw_organisation",
+            "slug": "clarion-project",
+            "title": "Clarion Project",
+            "meta": {
+                "abbreviation": "CP",
+                "website": "https://clarionproject.org/"
+            }
+        },
+        {
+            "key": "organization:dhfc",
+            "type": "atw_organisation",
+            "slug": "david-horowitz-freedom-center",
+            "title": "David Horowitz Freedom Center",
+            "meta": {
+                "abbreviation": "DHFC",
+                "website": "https://www.horowitzfreedomcenter.org/"
+            }
+        },
+        {
+            "key": "organization:ipt",
+            "type": "atw_organisation",
+            "slug": "investigative-project-on-terrorism",
+            "title": "Investigative Project on Terrorism",
+            "meta": {
+                "abbreviation": "IPT",
+                "website": "https://www.investigativeproject.org/"
+            }
+        },
+        {
+            "key": "organization:afa",
+            "type": "atw_organisation",
+            "slug": "american-freedom-alliance",
+            "title": "American Freedom Alliance",
+            "meta": {
+                "abbreviation": "AFA",
+                "website": "https://americanfreedomalliance.org/"
+            }
+        },
+        {
+            "key": "organization:cep",
+            "type": "atw_organisation",
+            "slug": "counter-extremism-project",
+            "title": "Counter Extremism Project",
+            "meta": {
+                "abbreviation": "CEP",
+                "website": "https://www.counterextremism.com/"
+            }
+        },
+        {
+            "key": "organization:efd",
+            "type": "atw_organisation",
+            "slug": "european-foundation-for-democracy",
+            "title": "European Foundation for Democracy",
+            "meta": {
+                "abbreviation": "EFD",
+                "website": "https://europeandemocracy.eu/"
+            }
+        }
+    ]
+}

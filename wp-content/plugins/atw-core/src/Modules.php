@@ -25,6 +25,22 @@ final class Modules
 		// Filters first: WP TOC reads its priority filter while it loads.
 		require_once PLUGIN_DIR . '/modules/wp-toc/wp-toc.php';
 		require_once PLUGIN_DIR . '/modules/read-more-gate/read-more-gate.php';
+
+		// Commons image bridge. It only registers an attachment taxonomy when
+		// loaded; downloads happen in SeedImages' background job. Python is
+		// found automatically when wp-config.php does not name one.
+		if ( ! defined( 'COMMONS_IMAGE_DL_PYTHON' ) ) {
+			foreach ( array( '/usr/bin/python3', '/usr/local/bin/python3' ) as $python ) {
+				if ( @is_executable( $python ) ) { // phpcs:ignore WordPress.PHP.NoSilencedErrors.Discouraged -- open_basedir may forbid the check.
+					define( 'COMMONS_IMAGE_DL_PYTHON', $python );
+					break;
+				}
+			}
+		}
+		if ( ! defined( 'COMMONS_IMAGE_DL_SCRIPT' ) ) {
+			define( 'COMMONS_IMAGE_DL_SCRIPT', PLUGIN_DIR . '/modules/commons-image-dl/commons_image_dl.py' );
+		}
+		require_once PLUGIN_DIR . '/modules/commons-image-dl/wordpress/commons-image-dl.php';
 	}
 
 	/**
