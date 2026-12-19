@@ -8,7 +8,10 @@
             "title": "Home",
             "content": "[atw_homepage]",
             "template": "page-atw-full.php",
-            "front_page": true
+            "front_page": true,
+            "image": {
+                "commons": "United States Capitol at dusk"
+            }
         },
         {
             "key": "page:image-credits",

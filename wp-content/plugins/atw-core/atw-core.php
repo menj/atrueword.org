@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       ATW Core
  * Description:       Claim database, organization dossiers, satire labeling, privacy safeguards, table of contents and read-more fold for A True Word. Works with any theme.
- * Version:           0.3.0
+ * Version:           0.4.0
  * Requires at least: 6.5
  * Requires PHP:      8.2
  * Author:            ATW Editorial Desk
@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const VERSION     = '0.3.0';
+const VERSION     = '0.4.0';
 const PLUGIN_FILE = __FILE__;
 const PLUGIN_DIR  = __DIR__;
 
