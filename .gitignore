@@ -1,0 +1,33 @@
+# This repository holds only A True Word's own code: the ATW child theme and
+# the ATW Core plugin, laid out as they sit inside wp-content.
+
+# WordPress core and everything not ours
+/wp-admin/
+/wp-includes/
+/*.php
+/wp-config*.php
+/wp-content/*
+!/wp-content/themes/
+!/wp-content/plugins/
+/wp-content/themes/*
+!/wp-content/themes/atw-newspaper-child/
+/wp-content/plugins/*
+!/wp-content/plugins/atw-core/
+
+# Licensed third-party files that must never be committed
+# (tagDiv Newspaper parent theme and plugins; the narm Arabic font)
+Newspaper/
+td-*/
+*.zip
+*narm*
+*Narm*
+
+# Secrets and local files
+.env
+.env.*
+*.sql
+*.sqlite
+.DS_Store
+Thumbs.db
+node_modules/
+vendor/
