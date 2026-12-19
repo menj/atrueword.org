@@ -70,10 +70,13 @@ final class Cues
 	 *
 	 * @param array<string, string>|string $atts
 	 */
-	public static function latest( array|string $atts = array() ): string
+	/**
+	 * @param list<int> $exclude posts already shown elsewhere on the page
+	 */
+	public static function latest( array|string $atts = array(), array $exclude = array() ): string
 	{
 		$atts  = shortcode_atts( array( 'title' => __( 'Latest', 'atw-core' ), 'limit' => '5', 'more_url' => '', 'more_text' => __( 'See all', 'atw-core' ) ), (array) $atts, 'atw_latest' );
-		$posts = get_posts( array( 'post_type' => array( 'post', ContentTypes::CLAIM, ContentTypes::PAPER ), 'post_status' => 'publish', 'posts_per_page' => max( 1, min( 20, absint( $atts['limit'] ) ) ) ) );
+		$posts = get_posts( array( 'post_type' => array( 'post', ContentTypes::CLAIM, ContentTypes::PAPER ), 'post_status' => 'publish', 'posts_per_page' => max( 1, min( 20, absint( $atts['limit'] ) ) ), 'post__not_in' => array_map( 'intval', $exclude ) ) );
 		if ( $posts === array() ) {
 			return '';
 		}

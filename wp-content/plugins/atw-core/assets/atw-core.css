@@ -291,6 +291,7 @@ p:has(> .atw-lockup) { margin-bottom: 1rem; }
    -------------------------------------------------------------------------- */
 .atw-home { font-family: var(--atw-sans); container-type: inline-size; }
 .atw-home__main { container-type: inline-size; min-width: 0; }
+.atw-cq { container-type: inline-size; min-width: 0; }
 .atw-home .atw-pills { margin: 0 0 1.75rem; padding: .75rem 1rem; border-radius: var(--atw-radius); background: var(--atw-tint); }
 .atw-home__grid { display: grid; gap: 2.5rem; }
 @container (min-width: 900px) { .atw-home__grid { grid-template-columns: minmax(0, 1fr) 320px; } }
@@ -302,7 +303,7 @@ p:has(> .atw-lockup) { margin-bottom: 1rem; }
 .atw-lead figure, .atw-card figure, .atw-feature figure, .atw-satire-card figure, .atw-series__media { position: relative; margin: 0; }
 .atw-lead img, .atw-card img, .atw-feature img, .atw-satire-card img, .atw-series__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .atw-lead__media { aspect-ratio: 16 / 9; }
-.atw-credit { position: absolute; right: .6rem; bottom: .5rem; max-width: 70%; padding: .15rem .5rem; border-radius: var(--atw-radius-sm); background: rgba(6, 22, 47, .72); color: #fff; font-size: .6875rem; line-height: 1.4; }
+.atw-credit { position: absolute; right: .6rem; bottom: .5rem; max-width: 70%; padding: .15rem .5rem; border-radius: var(--atw-radius-sm); background: color-mix(in srgb, var(--atw-primary-deep) 72%, transparent); color: #fff; font-size: .6875rem; line-height: 1.4; }
 .atw-lead__body { padding: 1.5rem 1.75rem 1.75rem; }
 .atw-lead__title { margin: .4rem 0 .6rem; font-family: var(--atw-serif); font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 600; line-height: 1.15; }
 .atw-lead__excerpt { margin: 0 0 .9rem; font-family: var(--atw-serif); font-size: 1.125rem; line-height: 1.6; color: var(--atw-text); }

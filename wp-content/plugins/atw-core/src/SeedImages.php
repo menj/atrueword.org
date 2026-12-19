@@ -351,7 +351,9 @@ final class SeedImages
 	private static function attach( int $post_id, int $attachment_id, string $alt ): void
 	{
 		set_post_thumbnail( $post_id, $attachment_id );
-		if ( $alt !== '' ) {
+		// One Commons photo can serve several posts: the first alt text stays, so a later
+		// post cannot change how the image is described everywhere else.
+		if ( $alt !== '' && (string) get_post_meta( $attachment_id, '_wp_attachment_image_alt', true ) === '' ) {
 			update_post_meta( $attachment_id, '_wp_attachment_image_alt', wp_slash( $alt ) );
 		}
 	}

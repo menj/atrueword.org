@@ -45,7 +45,7 @@ final class Home
 			. self::block( __( 'Analysis & Commentary', 'atw-core' ), self::feature(), self::categoryUrl( 'publications' ), __( 'All analysis', 'atw-core' ) )
 			. Cues::updates( array( 'limit' => '5' ) )
 			. self::satireCard();
-		$side = Cues::latest( array( 'limit' => '5' ) )
+		$side = Cues::latest( array( 'limit' => '5' ), self::$shown )
 			. Cues::startHere()
 			. Cues::subjectIndex();
 
@@ -112,7 +112,7 @@ final class Home
 			return '';
 		}
 		$columns = max( 1, min( 4, absint( $atts['columns'] ) ) );
-		$out     = '<div class="atw-cards" style="--atw-cards-columns:' . $columns . '">';
+		$out     = '<div class="atw-cq"><div class="atw-cards" style="--atw-cards-columns:' . $columns . '">';
 		foreach ( $posts as $post ) {
 			self::$shown[] = $post->ID;
 			$series        = self::firstTerm( $post->ID, ContentTypes::TAX_SERIES );
@@ -124,7 +124,7 @@ final class Home
 				. '<time datetime="' . esc_attr( (string) get_the_date( 'Y-m-d', $post ) ) . '">' . esc_html( (string) get_the_date( '', $post ) ) . '</time></p>'
 				. '</div></article>';
 		}
-		return $out . '</div>';
+		return $out . '</div></div>';
 	}
 
 	/** One card per research series, with its image band and description. Satire's series is left out. */
@@ -166,7 +166,7 @@ final class Home
 		}
 		$first = array_shift( $posts );
 		self::$shown[] = $first->ID;
-		$out = '<div class="atw-feature"><article class="atw-feature__main">'
+		$out = '<div class="atw-cq"><div class="atw-feature"><article class="atw-feature__main">'
 			. self::figure( $first, 'atw-card', 'atw-feature__media', false )
 			. '<div>' . self::meta( $first )
 			. '<h3 class="atw-feature__title no-toc"><a href="' . esc_url( (string) get_permalink( $first ) ) . '">' . esc_html( get_the_title( $first ) ) . '</a></h3>'
@@ -181,7 +181,7 @@ final class Home
 			}
 			$out .= '</ul>';
 		}
-		return $out . '</div>';
+		return $out . '</div></div>';
 	}
 
 	/** The newest satire item, carrying its one SATIRE label. */
@@ -193,12 +193,12 @@ final class Home
 		if ( ! $post instanceof \WP_Post ) {
 			return '';
 		}
-		return '<section class="atw-satire-card" aria-labelledby="atw-satire-card-title">'
+		return '<div class="atw-cq"><section class="atw-satire-card" aria-labelledby="atw-satire-card-title">'
 			. self::figure( $post, 'atw-card', 'atw-satire-card__media', false )
 			. '<div class="atw-satire-card__body"><p class="atw-kicker">' . esc_html__( 'From the Basement', 'atw-core' ) . ' <span class="atw-satire-label">' . esc_html( Microcopy::get( 'satire_label' ) ) . '</span></p>'
 			. '<h2 class="atw-satire-card__title no-toc" id="atw-satire-card-title"><a href="' . esc_url( (string) get_permalink( $post ) ) . '">' . esc_html( get_the_title( $post ) ) . '</a></h2>'
 			. ( has_excerpt( $post ) ? '<p>' . esc_html( get_the_excerpt( $post ) ) . '</p>' : '' )
-			. '</div></section>';
+			. '</div></section></div>';
 	}
 
 	/** Every Commons photo in use, with author, license and source page (their licenses require it). */
@@ -282,12 +282,17 @@ final class Home
 			'post__not_in'        => self::$shown,
 		);
 		if ( $satire instanceof \WP_Term && ! $is_satire_query ) {
-			$args['category__not_in'] = array( $satire->term_id );
+			$children = get_term_children( $satire->term_id, 'category' );
+			$args['category__not_in'] = array_merge( array( $satire->term_id ), is_array( $children ) ? array_map( 'intval', $children ) : array() );
 		}
+		// Satire can also be marked per post, which the query cannot see, so ask for a few
+		// extra items and cut back to the requested number after filtering.
+		$limit = (int) ( $args['posts_per_page'] ?? 10 );
+		$args['posts_per_page'] = $limit + 10;
 		$query = new \WP_Query( $args );
 		/** @var list<\WP_Post> $posts */
 		$posts = array_values( array_filter( $query->posts, static fn ( mixed $p ): bool => $p instanceof \WP_Post && ( $is_satire_query || ! Satire::isSatire( $p->ID ) ) ) );
-		return $posts;
+		return array_slice( $posts, 0, max( 1, $limit ) );
 	}
 
 	private static function block( string $title, string $body, string $url, string $link_text ): string

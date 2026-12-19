@@ -59,7 +59,8 @@ pixels wide; add `"licenses": ["Public domain", "CC BY-SA 4.0"]` to accept only
 those. Commons images are fetched in the background by the bundled
 commons-image-dl bridge, which needs Python 3.10+ with `requests` and `Pillow`
 on the server and PHP's `proc_open`. Each photo's author and license are shown
-on the image and listed on the Image Credits page.
+on the front page's lead image and listed for every photo on the Image
+Credits page.
 
 Until a photo arrives, and for any post without one, the site shows a designed
 image for the post's series (or section), so cards are never blank.

@@ -64,7 +64,9 @@ final class SeedSync
 			return;
 		}
 		$state = self::state();
-		if ( ( $state['fingerprint'] ?? '' ) === self::fingerprint() ) {
+		$failed = ! empty( $state['report']['errors'] );
+		// A run with errors is retried at most hourly, so a bad file cannot slow every admin page.
+		if ( ( $state['fingerprint'] ?? '' ) === self::fingerprint() && ( ! $failed || time() - (int) ( $state['time'] ?? 0 ) < HOUR_IN_SECONDS ) ) {
 			return;
 		}
 		self::run();
@@ -226,7 +228,15 @@ final class SeedSync
 			$post_id = 0;
 		}
 		$slug   = is_string( $item['slug'] ?? null ) ? sanitize_title( $item['slug'] ) : sanitize_title( $title );
-		$parent = isset( $item['parent'] ) ? (int) ( $ids[ (string) $item['parent'] ] ?? 0 ) : 0;
+		$parent = 0;
+		if ( isset( $item['parent'] ) ) {
+			$parent = (int) ( $ids[ (string) $item['parent'] ] ?? 0 );
+			if ( $parent === 0 ) {
+				// Never fall back to the top level: that could adopt an unrelated page.
+				$report['errors'][] = sprintf( '%s: parent %s not found', $key, (string) $item['parent'] );
+				return;
+			}
+		}
 		if ( $post_id === 0 ) {
 			$post_id = self::adopt( $type, $slug, $parent );
 		}
