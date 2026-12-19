@@ -31,3 +31,8 @@ td-*/
 Thumbs.db
 node_modules/
 vendor/
+
+# Envato licence certificates and purchase codes never go in the repo
+*license*.txt
+*licence*.txt
+*purchase-code*
