@@ -116,10 +116,10 @@ final class Shortcodes
 		?>
 		<aside class="atw-claim-card">
 			<p class="atw-claim-card__meta"><span class="atw-claim__ref"><?php echo esc_html( ReferenceId::get( $id ) ); ?></span> <?php echo ClaimRenderer::findingBadge( Finding::forPost( $id ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?></p>
+			<p class="atw-claim-card__title"><a href="<?php echo esc_url( (string) get_permalink( $id ) ); ?>"><?php echo esc_html( get_the_title( $id ) ); ?></a></p>
 			<?php if ( $quote !== '' ) : ?>
 				<blockquote class="atw-claim__quote"><?php echo esc_html( wp_html_excerpt( $quote, 280, '…' ) ); ?></blockquote>
 			<?php endif; ?>
-			<p><a href="<?php echo esc_url( (string) get_permalink( $id ) ); ?>"><?php esc_html_e( 'Read the full claim record', 'atw-core' ); ?></a></p>
 		</aside>
 		<?php
 		return (string) ob_get_clean();
@@ -133,7 +133,7 @@ final class Shortcodes
 		}
 		ob_start();
 		?>
-		<table class="atw-corrections">
+		<div class="atw-table-scroll"><table class="atw-corrections">
 			<thead><tr>
 				<th scope="col"><?php esc_html_e( 'Date', 'atw-core' ); ?></th>
 				<th scope="col"><?php esc_html_e( 'Item', 'atw-core' ); ?></th>
@@ -149,7 +149,7 @@ final class Shortcodes
 				</tr>
 			<?php endforeach; ?>
 			</tbody>
-		</table>
+		</table></div>
 		<?php
 		return (string) ob_get_clean();
 	}
@@ -213,9 +213,10 @@ final class Shortcodes
 		if ( $tiles ) {
 			foreach ( $orgs as $org ) {
 				$total = array_sum( DossierStats::counts( 'organisation_id', $org->ID ) );
-				echo '<li><a href="' . esc_url( (string) get_permalink( $org ) ) . '"><span class="atw-org-tiles__name">' . esc_html( get_the_title( $org ) ) . '</span>'
+				// Only the organisation's name is a link; the count is plain text.
+				echo '<li><h3 class="atw-org-tiles__name"><a href="' . esc_url( (string) get_permalink( $org ) ) . '">' . esc_html( get_the_title( $org ) ) . '</a></h3>'
 					/* translators: %d: number of claims */
-					. '<span class="atw-org-tiles__count">' . esc_html( sprintf( _n( '%d claim examined', '%d claims examined', $total, 'atw-core' ), $total ) ) . '</span></a></li>';
+					. '<span class="atw-org-tiles__count">' . esc_html( sprintf( _n( '%d claim examined', '%d claims examined', $total, 'atw-core' ), $total ) ) . '</span></li>';
 			}
 			echo '</ul>';
 			return (string) ob_get_clean();

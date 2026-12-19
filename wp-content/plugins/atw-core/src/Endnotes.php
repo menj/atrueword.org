@@ -33,7 +33,7 @@ final class Endnotes
 		$number                    = count( self::$notes[ $post_id ] );
 
 		return sprintf(
-			'<sup class="atw-noteref" id="atw-ref-%1$d-%2$d"><a href="#atw-note-%1$d-%2$d" aria-describedby="atw-notes-heading">%2$d</a></sup>',
+			'<sup class="atw-noteref" id="atw-ref-%1$d-%2$d"><a href="#atw-note-%1$d-%2$d" aria-describedby="atw-notes-heading-%1$d">%2$d</a></sup>',
 			$post_id,
 			$number
 		);
@@ -50,7 +50,7 @@ final class Endnotes
 		ob_start();
 		?>
 		<section class="atw-endnotes">
-			<h2 id="atw-notes-heading"><?php esc_html_e( 'Notes', 'atw-core' ); ?></h2>
+			<h2 id="<?php echo esc_attr( "atw-notes-heading-{$post_id}" ); ?>"><?php esc_html_e( 'Notes', 'atw-core' ); ?></h2>
 			<ol>
 				<?php foreach ( $notes as $index => $note ) : ?>
 					<?php $number = $index + 1; ?>
@@ -65,9 +65,19 @@ final class Endnotes
 	public static function appendForNonClaims( string $content ): string
 	{
 		$post_id = (int) get_the_ID();
-		if ( $post_id < 1 || get_post_type( $post_id ) === ContentTypes::CLAIM ) {
+		if ( $post_id < 1 ) {
 			return $content;
 		}
-		return $content . self::render( $post_id );
+		if ( get_post_type( $post_id ) !== ContentTypes::CLAIM ) {
+			// Posts and pages print their notes wherever their full content is shown.
+			return $content . self::render( $post_id );
+		}
+		if ( ! ClaimRenderer::isMainSingular() ) {
+			// A claim shown outside its own page gets no record, so drop its notes:
+			// otherwise a later full render would continue numbering from them.
+			unset( self::$notes[ $post_id ] );
+		}
+		// On the claim's own page the claim record prints the notes itself.
+		return $content;
 	}
 }

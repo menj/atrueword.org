@@ -43,7 +43,7 @@ final class ClaimRenderer
 	 * excerpts or feeds. Does not rely on in_the_loop(), because page builders
 	 * (tagDiv Composer, Elementor) often render content outside the main loop.
 	 */
-	private static function isMainSingular(): bool
+	public static function isMainSingular(): bool
 	{
 		if ( is_admin() || is_feed() || doing_filter( 'get_the_excerpt' ) || ! is_singular() ) {
 			return false;
@@ -106,8 +106,12 @@ final class ClaimRenderer
 				<section class="atw-claim__section atw-compare">
 					<h2><?php esc_html_e( 'Text and translation', 'atw-core' ); ?></h2>
 					<div class="atw-compare__grid">
-						<div class="atw-compare__ar" lang="ar" dir="rtl"><?php echo wp_kses_post( wpautop( esc_html( $f( 'arabic_text' ) ) ) ); ?></div>
-						<div class="atw-compare__en"><?php echo wp_kses_post( wpautop( esc_html( $f( 'translation' ) ) ) ); ?></div>
+						<?php if ( $f( 'arabic_text' ) !== '' ) : ?>
+							<div class="atw-compare__ar" lang="ar" dir="rtl"><?php echo wp_kses_post( wpautop( esc_html( $f( 'arabic_text' ) ) ) ); ?></div>
+						<?php endif; ?>
+						<?php if ( $f( 'translation' ) !== '' ) : ?>
+							<div class="atw-compare__en"><?php echo wp_kses_post( wpautop( esc_html( $f( 'translation' ) ) ) ); ?></div>
+						<?php endif; ?>
 					</div>
 				</section>
 			<?php endif; ?>

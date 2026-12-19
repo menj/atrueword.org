@@ -88,18 +88,20 @@ final class ReferenceId
 	{
 		global $wpdb;
 		$like  = $wpdb->esc_like( 'ATW-' . $prefix . '-' ) . '%';
-		$value = $wpdb->get_var(
+		$values = $wpdb->get_col(
 			$wpdb->prepare(
-				"SELECT meta_value FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value LIKE %s ORDER BY meta_value DESC LIMIT 1",
+				"SELECT meta_value FROM {$wpdb->postmeta} WHERE meta_key = %s AND meta_value LIKE %s",
 				self::META_KEY,
 				$like
 			)
 		);
-		if ( ! is_string( $value ) ) {
-			return 0;
+		// Compared as numbers in PHP: a text sort would put ATW-GEN-9999 above ATW-GEN-10000.
+		$highest = 0;
+		foreach ( $values as $value ) {
+			$parts   = explode( '-', (string) $value );
+			$highest = max( $highest, (int) end( $parts ) );
 		}
-		$parts = explode( '-', $value );
-		return (int) end( $parts );
+		return $highest;
 	}
 
 	private static function setSlug( int $post_id, string $slug ): void

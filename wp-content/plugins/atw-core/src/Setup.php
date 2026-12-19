@@ -54,11 +54,15 @@ final class Setup
 				<h2><?php esc_html_e( 'Privacy safeguards', 'atw-core' ); ?></h2>
 				<table class="form-table"><tbody>
 				<?php foreach ( Settings::toggles() as $key => $toggle ) : ?>
+					<?php
+					$input_id = 'atw_toggle_' . $key;
+					$help_id  = $input_id . '_help';
+					?>
 					<tr>
-						<th scope="row"><?php echo esc_html( $toggle['label'] ); ?></th>
+						<th scope="row"><label for="<?php echo esc_attr( $input_id ); ?>"><?php echo esc_html( $toggle['label'] ); ?></label></th>
 						<td>
-							<label><input type="checkbox" name="<?php echo esc_attr( Settings::OPTION . '[' . $key . ']' ); ?>" value="1" <?php checked( Settings::enabled( $key ) ); ?> /> <?php esc_html_e( 'On', 'atw-core' ); ?></label>
-							<?php if ( $toggle['help'] !== '' ) : ?><p class="description"><?php echo esc_html( $toggle['help'] ); ?></p><?php endif; ?>
+							<input type="checkbox" id="<?php echo esc_attr( $input_id ); ?>" name="<?php echo esc_attr( Settings::OPTION . '[' . $key . ']' ); ?>" value="1" <?php checked( Settings::enabled( $key ) ); ?><?php echo $toggle['help'] !== '' ? ' aria-describedby="' . esc_attr( $help_id ) . '"' : ''; ?> />
+							<?php if ( $toggle['help'] !== '' ) : ?><p class="description" id="<?php echo esc_attr( $help_id ); ?>"><?php echo esc_html( $toggle['help'] ); ?></p><?php endif; ?>
 						</td>
 					</tr>
 				<?php endforeach; ?>

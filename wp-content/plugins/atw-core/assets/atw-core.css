@@ -23,6 +23,15 @@
 	--atw-rule: #d9dee5;
 	--atw-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
 	--atw-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--atw-finding-supported: #2e6b3f;
+	--atw-finding-partial: #5b6b24;
+	--atw-finding-context: #8c5a00;
+	--atw-finding-translation: #7a2238;
+	--atw-finding-unsupported: #4a5560;
+	--atw-finding-contradicted: #8b1a1a;
+	--atw-finding-neutral: #5a5a5a;
+	--atw-finding-pending-text: #555;
+	--atw-finding-pending-border: #8a8a8a;
 	--atw-arabic-font: "Amiri", "Noto Naskh Arabic", "Scheherazade New", "Traditional Arabic", serif;
 }
 
@@ -43,18 +52,19 @@
 .atw-claim__source { font-family: var(--atw-sans); font-size: .8125em; color: var(--atw-muted); display: flex; flex-wrap: wrap; gap: 1em; }
 
 /* Finding badges: colour plus text label, never colour alone */
-.atw-finding { display: inline-block; padding: .15em .6em; border-radius: 2px; font-family: var(--atw-sans); font-size: .75em; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: #5a5a5a; border: 1px solid transparent; }
-.atw-finding--supported { background: #2e6b3f; }
-.atw-finding--partially-supported { background: #5b6b24; }
-.atw-finding--misleading-context { background: #8c5a00; }
-.atw-finding--translation-error { background: #7a2238; }
-.atw-finding--unsupported { background: #4a5560; }
-.atw-finding--contradicted-by-evidence { background: #8b1a1a; }
-.atw-finding--unresolved, .atw-finding--pending { background: transparent; color: #555; border-color: #8a8a8a; }
+.atw-finding { display: inline-block; padding: .15em .6em; border-radius: 2px; font-family: var(--atw-sans); font-size: .75em; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: var(--atw-finding-neutral); border: 1px solid transparent; }
+.atw-finding--supported { background: var(--atw-finding-supported); }
+.atw-finding--partially-supported { background: var(--atw-finding-partial); }
+.atw-finding--misleading-context { background: var(--atw-finding-context); }
+.atw-finding--translation-error { background: var(--atw-finding-translation); }
+.atw-finding--unsupported { background: var(--atw-finding-unsupported); }
+.atw-finding--contradicted-by-evidence { background: var(--atw-finding-contradicted); }
+.atw-finding--unresolved, .atw-finding--pending { background: transparent; color: var(--atw-finding-pending-text); border-color: var(--atw-finding-pending-border); }
 
 /* Arabic beside translation; Arabic first when stacked */
 .atw-compare__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; direction: rtl; }
 .atw-compare__en { direction: ltr; }
+.atw-compare__grid > :only-child { grid-column: 1 / -1; }
 .atw-compare__ar, .atw-epigraph__ar, .atw-arabic { font-family: var(--atw-arabic-font); font-size: 1.35em; line-height: 1.9; text-align: right; }
 @media (max-width: 700px) { .atw-compare__grid { grid-template-columns: 1fr; } }
 
@@ -85,7 +95,12 @@
 .atw-claim-card { margin: 1.5em 0; padding: 1em 1.25em; background: var(--atw-paper); border: 1px solid var(--atw-rule); border-left: 4px solid var(--atw-accent); }
 .atw-claim-card__meta { display: flex; gap: .75em; align-items: center; margin: 0 0 .5em; }
 .atw-org-tiles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1em; }
-.atw-org-tiles a { display: flex; flex-direction: column; gap: .35em; height: 100%; padding: 1em; background: var(--atw-paper); border: 1px solid var(--atw-rule); border-top: 3px solid var(--atw-primary); text-decoration: none; color: var(--atw-text); }
+.atw-org-tiles li { display: flex; flex-direction: column; gap: .35em; height: 100%; padding: 1em; background: var(--atw-paper); border: 1px solid var(--atw-rule); border-top: 3px solid var(--atw-primary); color: var(--atw-text); }
+.atw-org-tiles__name { margin: 0; font-size: 1.05em; }
+/* Cards: only the title is a link, and only the title reacts on hover. */
+.atw-org-tiles__name a, .atw-claim-card__title a { color: var(--atw-text); text-decoration: none; }
+.atw-org-tiles__name a:hover, .atw-org-tiles__name a:focus-visible, .atw-claim-card__title a:hover, .atw-claim-card__title a:focus-visible { color: var(--atw-accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; }
+.atw-claim-card__title { font-family: var(--atw-display, inherit); font-weight: 700; font-size: 1.1em; margin: 0 0 .5em; }
 .atw-org-tiles__count { font-family: var(--atw-sans); font-size: .8125em; color: var(--atw-muted); }
 
 /* Satire: same palette as the rest of the site; only the label marks it */
@@ -106,12 +121,12 @@
 .atw-paper__label { font-family: var(--atw-sans); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; color: var(--atw-accent-text); }
 
 /* Rounded corners and gradients (interim; values are the tokens in :root) */
-.atw-claim__header, .atw-claim__answer, .atw-claim__quote, .atw-claim-card, .atw-cite, .atw-docmeta, .atw-notice, .atw-org-tiles a, .atw-claim-filter select { border-radius: var(--atw-radius); }
+.atw-claim__header, .atw-claim__answer, .atw-claim__quote, .atw-claim-card, .atw-cite, .atw-docmeta, .atw-notice, .atw-org-tiles li, .atw-claim-filter select { border-radius: var(--atw-radius); }
 .atw-claim__ref, .atw-cite__copy, .atw-claim-filter button { border-radius: var(--atw-radius-sm); }
 .atw-finding { border-radius: var(--atw-radius-pill); padding: .2em .75em; }
-.atw-claim__answer, .atw-claim-card, .atw-org-tiles a { background: var(--atw-gradient-surface); box-shadow: 0 1px 2px rgba(11, 37, 69, .06), 0 4px 12px rgba(11, 37, 69, .06); }
+.atw-claim__answer, .atw-claim-card, .atw-org-tiles li { background: var(--atw-gradient-surface); box-shadow: 0 1px 2px rgba(11, 37, 69, .06), 0 4px 12px rgba(11, 37, 69, .06); }
 .atw-docmeta { background: var(--atw-gradient-surface); }
 .atw-cite__copy, .atw-claim-filter button { background: var(--atw-gradient-primary); }
-.atw-org-tiles a { transition: box-shadow .15s ease, transform .15s ease; }
-.atw-org-tiles a:hover, .atw-org-tiles a:focus { box-shadow: 0 6px 20px rgba(11, 37, 69, .14); }
-@media (prefers-reduced-motion: reduce) { .atw-org-tiles a { transition: none; } }
+
+/* Wide tables scroll sideways on their own instead of widening the page. */
+.atw-table-scroll { max-width: 100%; overflow-x: auto; }

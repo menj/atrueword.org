@@ -37,7 +37,7 @@ final class MetaBox
 					'type'              => 'string',
 					'single'            => true,
 					'show_in_rest'      => true,
-					'sanitize_callback' => static fn ( mixed $value ): string => $field->type->sanitize( $value ),
+					'sanitize_callback' => static fn ( mixed $value ): string => $field->sanitize( $value ),
 					'auth_callback'     => static fn ( bool $allowed, string $meta_key, int $post_id ): bool => current_user_can( 'edit_post', $post_id ),
 				)
 			);
@@ -153,7 +153,7 @@ final class MetaBox
 			if ( ! array_key_exists( $field->key, $submitted ) ) {
 				continue;
 			}
-			$clean = $field->type->sanitize( $submitted[ $field->key ] );
+			$clean = $field->sanitize( $submitted[ $field->key ] );
 			if ( $clean === '' ) {
 				delete_post_meta( $post_id, $this->meta_prefix . $field->key );
 			} else {

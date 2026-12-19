@@ -113,7 +113,7 @@ final class RevisionLog
 			array(
 				'post_type'      => self::postTypes(),
 				'post_status'    => 'publish',
-				'posts_per_page' => $limit,
+				'posts_per_page' => -1, // Every post with a log; the limit applies to entries below.
 				'fields'         => 'ids',
 				'meta_key'       => self::META_KEY, // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_meta_key
 			)
@@ -125,6 +125,6 @@ final class RevisionLog
 			}
 		}
 		usort( $all, static fn ( array $a, array $b ): int => strcmp( $b['date'], $a['date'] ) );
-		return $all;
+		return array_slice( $all, 0, $limit );
 	}
 }

@@ -201,7 +201,59 @@ select:focus-visible {
 	outline-offset: 2px;
 }
 
+/* Red on navy is too faint, so the dark header and footer get a white ring instead. */
+.td-header-wrap .td-header-menu-wrap-full :focus-visible,
+.td-footer-wrapper :focus-visible,
+.td-sub-footer-container :focus-visible {
+	outline-color: #fff;
+}
+
 /* Satire: same palette as everything else. The plugin adds one small SATIRE label per item; card category labels already say Satire, so cards get no extra stamp. */
+
+/* ---------- Cards: only the title is a link and only the title reacts on hover ---------- */
+.td-module-title a,
+.entry-title a,
+.tdb-title-text a {
+	text-decoration: none;
+	transition: color .15s ease;
+}
+
+.td-module-title a:hover,
+.td-module-title a:focus-visible,
+.entry-title a:hover,
+.entry-title a:focus-visible {
+	color: var(--atw-accent);
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: .15em;
+}
+
+/* Category, series, author and date in cards: plain text, not links. Newspaper
+   prints them as links, so they are made inert here rather than in its templates. */
+.td-module-container .td-post-category,
+.td-module-container .td-module-meta-info a,
+.td_module_wrap .td-post-category,
+.td_module_wrap .td-module-meta-info a,
+.td-module-container .td-post-author-name a,
+.td_module_wrap .td-post-author-name a {
+	pointer-events: none;
+	cursor: default;
+	text-decoration: none;
+}
+
+.td-module-container .td-post-category:hover,
+.td_module_wrap .td-post-category:hover {
+	background-color: transparent;
+	color: var(--atw-accent-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.td-module-title a,
+	.entry-title a,
+	.tdb-title-text a {
+		transition: none;
+	}
+}
 
 /* ---------- Rounded corners and gradients (interim, pending mock-ups) ---------- */
 .td-header-wrap .td-header-menu-wrap-full,

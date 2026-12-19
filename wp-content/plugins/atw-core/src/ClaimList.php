@@ -51,7 +51,7 @@ final class ClaimList
 		?>
 		<section class="atw-claim-list">
 			<h2><?php esc_html_e( 'Documented claims', 'atw-core' ); ?></h2>
-			<table>
+			<div class="atw-table-scroll"><table>
 				<thead><tr>
 					<th scope="col"><?php esc_html_e( 'Reference', 'atw-core' ); ?></th>
 					<th scope="col"><?php esc_html_e( 'Claim', 'atw-core' ); ?></th>
@@ -66,7 +66,7 @@ final class ClaimList
 					</tr>
 				<?php endforeach; ?>
 				</tbody>
-			</table>
+			</table></div>
 		</section>
 		<?php
 		return (string) ob_get_clean();
