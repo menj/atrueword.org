@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const VERSION = '0.1.0';
+const VERSION = '0.1.1';
 
 // Priority 11 claims the 'td-theme' handle for the parent stylesheet before
 // Newspaper (priority 1001) would point it at this child's style.css instead.
@@ -46,12 +46,13 @@ function enqueue_child_styles(): void
 
 add_action( 'wp_head', __NAMESPACE__ . '\\preload_fonts', 1 );
 
-/** Preloads the two faces used above the fold on every page, to avoid a flash of fallback text. */
+/** Preloads the faces used above the fold on every page, to avoid a flash of fallback text. */
 function preload_fonts(): void
 {
 	$files = array(
 		'fonts/ibm-plex-sans-latin-700-normal.woff2',
 		'fonts/source-serif-4-latin-wght-normal.woff2',
+		'fonts/libre-franklin-latin-800-normal.woff2',
 	);
 	foreach ( $files as $file ) {
 		printf(

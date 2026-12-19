@@ -2,7 +2,7 @@
 Theme Name:   ATW Newspaper Child
 Description:  A True Word styling for the Newspaper theme: palette and self-hosted fonts. Satire uses the same palette, marked only by a small label. Features live in the ATW Core plugin.
 Template:     Newspaper
-Version:      0.1.0
+Version: 0.1.1
 Requires PHP: 8.2
 Author:       ATW Editorial Desk
 Text Domain:  atw-newspaper-child
@@ -34,6 +34,8 @@ License:      GPL-2.0-or-later
 	--atw-gradient-surface: linear-gradient(180deg, #ffffff 0%, #f4f6f9 100%);
 	--atw-rule: #d9dee5;
 	--atw-display: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+	/* English wordmark "A TRUE WORD" only (header and footer name). */
+	--atw-wordmark: "Libre Franklin", "Helvetica Neue", Arial, sans-serif;
 	--atw-serif: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
 	--atw-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 	--atw-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
@@ -307,4 +309,23 @@ textarea {
 	* {
 		scroll-behavior: auto !important;
 	}
+}
+
+/* ---------- Wordmark: "A TRUE WORD" in Libre Franklin ----------
+   Header: 800, uppercase, 0.08em tracking. Footer name: 700.
+   The Arabic mark beside it keeps --atw-arabic-font (narm only in the logo image). */
+.td-logo-text,
+.tdb-logo-text-title,
+.atw-wordmark {
+	font-family: var(--atw-wordmark);
+	font-weight: 800;
+	text-transform: uppercase;
+	letter-spacing: .08em;
+}
+
+.td-footer-wrapper .td-logo-text,
+.td-footer-wrapper .tdb-logo-text-title,
+.td-footer-wrapper .atw-wordmark,
+.tdc-footer-wrap .tdb-logo-text-title {
+	font-weight: 700;
 }
