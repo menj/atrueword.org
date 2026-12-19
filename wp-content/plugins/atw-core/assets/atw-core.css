@@ -13,6 +13,8 @@
 	--atw-accent-text: #b31b1b;
 	--atw-on-navy: #7fc4ec;
 	--atw-on-navy-soft: #c9d6e6;
+	--atw-notice-bg: #fff8e1;
+	--atw-notice-rule: #b58100;
 	--atw-surface: #f3f5f8;
 	--atw-paper: #ffffff;
 	--atw-tint: #eaf1f7;
@@ -49,7 +51,7 @@
 /* ---------- Shared pieces ---------- */
 .atw-kicker { margin: 0; font-family: var(--atw-sans); font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--atw-muted); }
 .atw-note { font-family: var(--atw-sans); font-size: .8125em; color: var(--atw-muted); }
-.atw-notice { padding: .75em 1em; background: #fff8e1; border-left: 4px solid #b58100; border-radius: var(--atw-radius-sm); font-family: var(--atw-sans); font-size: .9em; }
+.atw-notice { padding: .75em 1em; background: var(--atw-notice-bg); border-left: 4px solid var(--atw-notice-rule); border-radius: var(--atw-radius-sm); font-family: var(--atw-sans); font-size: .9em; }
 .atw-table-scroll { max-width: 100%; overflow-x: auto; }
 
 .atw-claim__ref, .atw-more__ref { display: inline-block; font-family: var(--atw-mono); font-weight: 500; font-size: .8125rem; letter-spacing: .02em; color: var(--atw-accent-text); border: 1px solid var(--atw-accent); padding: .15em .6em; border-radius: var(--atw-radius-pill); }
