@@ -40,6 +40,8 @@ function enqueue_child_styles(): void
 	wp_enqueue_style( 'atw-fonts', get_stylesheet_directory_uri() . '/fonts.css', array(), VERSION );
 	$dependencies[] = 'atw-fonts';
 	wp_enqueue_style( 'td-theme-child', get_stylesheet_uri(), $dependencies, VERSION );
+	// Turns card labels into plain text for keyboard users; titles stay links.
+	wp_enqueue_script( 'atw-card-labels', get_stylesheet_directory_uri() . '/js/card-labels.js', array(), VERSION, array( 'in_footer' => true, 'strategy' => 'defer' ) );
 }
 
 add_action( 'wp_head', __NAMESPACE__ . '\\preload_fonts', 1 );
