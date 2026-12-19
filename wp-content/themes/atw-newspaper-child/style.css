@@ -1,0 +1,256 @@
+/*
+Theme Name:   ATW Newspaper Child
+Description:  A True Word styling for the Newspaper theme: palette and self-hosted fonts. Satire uses the same palette, marked only by a small label. Features live in the ATW Core plugin.
+Template:     Newspaper
+Version:      0.1.0
+Requires PHP: 8.2
+Author:       ATW Editorial Desk
+Text Domain:  atw-newspaper-child
+License:      GPL-2.0-or-later
+*/
+
+/*
+ * Palette and type from the ATW design direction. The plugin's components
+ * read the same custom properties, so changing a value here restyles both.
+ * Newspaper's Theme Panel colour and font settings should match these
+ * (see the setup guide); this file is the fallback and the source of truth.
+ */
+:root {
+	/* INTERIM values (American think-tank direction: navy, white, red accent).
+	   Final palette and type come from the design thread; change them here only. */
+	--atw-primary: #0b2545;
+	--atw-primary-deep: #061a33;
+	--atw-accent: #b22234;
+	--atw-accent-text: #9b1c2c;
+	--atw-surface: #f4f6f9;
+	--atw-paper: #ffffff;
+		--atw-text: #1b1f24;
+	--atw-muted: #5c6670;
+	--atw-radius: 10px;
+	--atw-radius-sm: 6px;
+	--atw-radius-pill: 999px;
+	--atw-gradient-primary: linear-gradient(135deg, #0b2545 0%, #13315c 55%, #1d4e89 100%);
+	--atw-gradient-accent: linear-gradient(135deg, #b22234 0%, #d43a4b 100%);
+	--atw-gradient-surface: linear-gradient(180deg, #ffffff 0%, #f4f6f9 100%);
+	--atw-rule: #d9dee5;
+	--atw-display: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--atw-serif: "Source Serif 4 Variable", Georgia, "Times New Roman", serif;
+	--atw-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+	--atw-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+	--atw-arabic-font: "Amiri", "Noto Naskh Arabic", serif;
+	--atw-arabic-long: "Noto Naskh Arabic", "Amiri", serif;
+}
+
+/* ---------- Base ---------- */
+body {
+	background-color: var(--atw-surface);
+	color: var(--atw-text);
+	font-family: var(--atw-serif);
+}
+
+:lang(ar),
+[dir="rtl"] {
+	font-family: var(--atw-arabic-long);
+}
+
+/* Long-form reading: 19px serif with generous leading, on a white panel. */
+.td-post-content,
+.tdb_single_content .tdb-block-inner,
+.td-page-content {
+	font-family: var(--atw-serif);
+	font-size: 19px;
+	line-height: 1.7;
+	color: var(--atw-text);
+}
+
+.td-post-content p,
+.tdb_single_content p {
+	font-size: inherit;
+	line-height: inherit;
+}
+
+h1, h2, h3, h4, h5, h6,
+.entry-title,
+.td-module-title,
+.tdb-title-text,
+.td-page-title {
+	font-family: var(--atw-display);
+	color: var(--atw-text);
+	font-weight: 700;
+	letter-spacing: 0;
+}
+
+.td-module-title a,
+.entry-title a {
+	color: inherit;
+}
+
+a {
+	color: var(--atw-primary);
+}
+
+a:hover,
+a:focus {
+	color: var(--atw-accent-text);
+}
+
+/* Interface text: menus, meta, labels, dates. */
+.sf-menu,
+.td-header-menu-wrap,
+.td-post-date,
+.td-module-meta-info,
+.td-post-category,
+.tdb-entry-category,
+.td-category a,
+.td-author-name,
+.td-crumb-container,
+.td-pulldown-filter-list,
+.tdb-menu,
+.td-footer-wrapper,
+.td-sub-footer-container,
+button,
+input,
+select,
+textarea {
+	font-family: var(--atw-sans);
+}
+
+/* Section labels on cards: gold text on ivory, never a bright pill. */
+.td-post-category,
+.tdb-entry-category {
+	background-color: transparent;
+	color: var(--atw-accent-text);
+	border: 1px solid var(--atw-accent);
+	text-transform: uppercase;
+	letter-spacing: .06em;
+	font-weight: 600;
+}
+
+/* Header and footer in forest green with a thin gold rule. */
+.td-header-wrap .td-header-menu-wrap-full,
+.td-header-wrap .td-header-menu-wrap,
+.td-footer-wrapper,
+.td-sub-footer-container {
+	background-color: var(--atw-primary);
+}
+
+.td-header-wrap .td-header-menu-wrap-full {
+	border-bottom: 2px solid var(--atw-accent);
+}
+
+.td-footer-wrapper,
+.td-footer-wrapper a,
+.td-sub-footer-container,
+.td-sub-footer-container a {
+	color: var(--atw-surface);
+}
+
+/* Buttons. */
+.td-load-more-wrap a,
+.td_ajax_load_more_js,
+input[type="submit"],
+button[type="submit"],
+.tdm-btn {
+	background-color: var(--atw-primary);
+	border-color: var(--atw-primary);
+	color: #fff;
+}
+
+.td-load-more-wrap a:hover,
+input[type="submit"]:hover,
+button[type="submit"]:hover,
+.tdm-btn:hover {
+	background-color: var(--atw-primary-deep);
+}
+
+/* Quotations: scholarly block quotes, not Newspaper's large centred pull quotes. */
+.tagdiv-type blockquote,
+.td-post-content blockquote {
+	margin: 1.5em 0;
+	padding: .75em 1.25em;
+	border-left: 3px solid var(--atw-accent);
+	background-color: var(--atw-surface);
+	text-align: left;
+	font-style: normal;
+}
+
+.tagdiv-type blockquote p,
+.td-post-content blockquote p {
+	font-family: var(--atw-serif);
+	font-size: 1em;
+	line-height: 1.65;
+	font-weight: 400;
+	font-style: italic;
+	text-transform: none;
+	text-align: left;
+	color: var(--atw-text);
+}
+
+/* Claim IDs in any text block: <code class="atw-id">ATW-CSPII-0001</code>. */
+.atw-id,
+.atw-claim__ref {
+	font-family: var(--atw-mono);
+}
+
+/* Visible keyboard focus everywhere. */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+	outline: 2px solid var(--atw-accent);
+	outline-offset: 2px;
+}
+
+/* Satire: same palette as everything else. The plugin adds one small SATIRE label per item; card category labels already say Satire, so cards get no extra stamp. */
+
+/* ---------- Rounded corners and gradients (interim, pending mock-ups) ---------- */
+.td-header-wrap .td-header-menu-wrap-full,
+.td-footer-wrapper {
+	background: var(--atw-gradient-primary);
+}
+
+.td-header-wrap .td-header-menu-wrap-full {
+	border-bottom: 3px solid transparent;
+	border-image: var(--atw-gradient-accent) 1;
+}
+
+.td-module-thumb,
+.td-module-thumb img,
+.td-image-wrap,
+.entry-thumb,
+.td-post-featured-image img,
+.td_module_wrap .td-module-container {
+	border-radius: var(--atw-radius);
+}
+
+.td-load-more-wrap a,
+input[type="submit"],
+button[type="submit"],
+.tdm-btn {
+	background: var(--atw-gradient-primary);
+	border-radius: var(--atw-radius-pill);
+}
+
+input[type="text"],
+input[type="email"],
+input[type="search"],
+select,
+textarea {
+	border-radius: var(--atw-radius-sm);
+}
+
+.td-post-category,
+.tdb-entry-category {
+	border-radius: var(--atw-radius-pill);
+}
+
+.tagdiv-type blockquote,
+.td-post-content blockquote {
+	border-radius: 0 var(--atw-radius) var(--atw-radius) 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	* {
+		scroll-behavior: auto !important;
+	}
+}
