@@ -18,21 +18,23 @@ final class Shortcodes
 		add_shortcode( 'atw_microcopy', array( self::class, 'microcopy' ) );
 		add_shortcode( 'atw_epigraph', array( self::class, 'epigraph' ) );
 		add_shortcode( 'atw_counts', array( self::class, 'counts' ) );
+		add_shortcode( 'atw_organizations', array( self::class, 'organisations' ) );
+		// British-spelling alias kept so early drafts keep working.
 		add_shortcode( 'atw_organisations', array( self::class, 'organisations' ) );
 		add_shortcode( 'atw_claim', array( self::class, 'claimCard' ) );
 	}
 
 	/**
-	 * [atw_claims organisation="CSPII" finding="translation-error" limit="20"]
+	 * [atw_claims organization="CSPII" finding="translation-error" limit="20"]
 	 *
 	 * @param array<string, string>|string $atts
 	 */
 	public static function claims( array|string $atts ): string
 	{
-		$atts       = shortcode_atts( array( 'organisation' => '', 'finding' => '', 'limit' => '20', 'filterable' => 'no' ), (array) $atts, 'atw_claims' );
+		$atts       = shortcode_atts( array( 'organization' => '', 'organisation' => '', 'finding' => '', 'limit' => '20', 'filterable' => 'no' ), (array) $atts, 'atw_claims' );
 		$filterable = in_array( $atts['filterable'], array( 'yes', '1', 'true' ), true );
 		$finding    = $atts['finding'];
-		$org_input  = $atts['organisation'];
+		$org_input  = $atts['organization'] !== '' ? $atts['organization'] : $atts['organisation'];
 		if ( $filterable ) {
 			// phpcs:disable WordPress.Security.NonceVerification.Recommended -- public, read-only filter form.
 			$finding   = isset( $_GET['atw_finding'] ) ? sanitize_key( wp_unslash( $_GET['atw_finding'] ) ) : $finding;
@@ -55,8 +57,9 @@ final class Shortcodes
 	/** @param array<string, string>|string $atts */
 	public static function dossierStats( array|string $atts ): string
 	{
-		$atts   = shortcode_atts( array( 'organisation' => '' ), (array) $atts, 'atw_dossier_stats' );
-		$org_id = self::organisationId( $atts['organisation'] );
+		// "organization" is the documented attribute; the British spelling still works.
+		$atts   = shortcode_atts( array( 'organization' => '', 'organisation' => '' ), (array) $atts, 'atw_dossier_stats' );
+		$org_id = self::organisationId( $atts['organization'] !== '' ? $atts['organization'] : $atts['organisation'] );
 		return $org_id > 0 ? DossierStats::render( 'organisation_id', $org_id ) : '';
 	}
 
@@ -143,7 +146,7 @@ final class Shortcodes
 			<?php foreach ( $entries as $entry ) : ?>
 				<?php $ref = ReferenceId::get( $entry['post_id'] ); ?>
 				<tr>
-					<td><time datetime="<?php echo esc_attr( $entry['date'] ); ?>"><?php echo esc_html( $entry['date'] ); ?></time></td>
+					<td><time datetime="<?php echo esc_attr( $entry['date'] ); ?>"><?php echo esc_html( Dates::format( $entry['date'] ) !== '' ? Dates::format( $entry['date'] ) : $entry['date'] ); ?></time></td>
 					<td><a href="<?php echo esc_url( (string) get_permalink( $entry['post_id'] ) ); ?>"><?php echo esc_html( $ref !== '' ? $ref : get_the_title( $entry['post_id'] ) ); ?></a></td>
 					<td><?php echo esc_html( $entry['note'] ); ?></td>
 				</tr>
@@ -175,7 +178,7 @@ final class Shortcodes
 	public static function counts(): string
 	{
 		$rows = array(
-			ContentTypes::ORGANISATION => __( 'Organisation dossiers', 'atw-core' ),
+			ContentTypes::ORGANISATION => __( 'Organization dossiers', 'atw-core' ),
 			ContentTypes::CLAIM        => __( 'Documented claims', 'atw-core' ),
 			ContentTypes::PAPER        => __( 'Research papers', 'atw-core' ),
 			ContentTypes::SOURCE       => __( 'Primary sources', 'atw-core' ),
@@ -214,7 +217,7 @@ final class Shortcodes
 			foreach ( $orgs as $org ) {
 				$total = array_sum( DossierStats::counts( 'organisation_id', $org->ID ) );
 				// Only the organisation's name is a link; the count is plain text.
-				echo '<li><h3 class="atw-org-tiles__name"><a href="' . esc_url( (string) get_permalink( $org ) ) . '">' . esc_html( get_the_title( $org ) ) . '</a></h3>'
+				echo '<li><h3 class="atw-org-tiles__name no-toc"><a href="' . esc_url( (string) get_permalink( $org ) ) . '">' . esc_html( get_the_title( $org ) ) . '</a></h3>'
 					/* translators: %d: number of claims */
 					. '<span class="atw-org-tiles__count">' . esc_html( sprintf( _n( '%d claim examined', '%d claims examined', $total, 'atw-core' ), $total ) ) . '</span></li>';
 			}

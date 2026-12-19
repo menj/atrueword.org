@@ -13,6 +13,7 @@ final class Plugin
 {
 	public static function boot(): void
 	{
+		Modules::load();
 		ContentTypes::register();
 		ClaimFields::register();
 		OrganisationFields::register();
@@ -21,6 +22,7 @@ final class Plugin
 		RevisionLog::register();
 		ClaimRenderer::register();
 		Shortcodes::register();
+		Cues::register();
 		Endnotes::register();
 		Citation::register();
 		StructuredData::register();

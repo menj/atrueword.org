@@ -47,7 +47,7 @@ final class DossierStats
 		ob_start();
 		?>
 		<section class="atw-stats">
-			<h2><?php esc_html_e( 'Claims reviewed', 'atw-core' ); ?></h2>
+			<h2 class="no-toc"><?php esc_html_e( 'Claims reviewed', 'atw-core' ); ?></h2>
 			<p class="atw-stats__total"><?php echo esc_html( sprintf( /* translators: %d: number of claims */ _n( '%d published claim review', '%d published claim reviews', $total, 'atw-core' ), $total ) ); ?></p>
 			<ul class="atw-stats__list">
 				<?php foreach ( Finding::cases() as $finding ) : ?>

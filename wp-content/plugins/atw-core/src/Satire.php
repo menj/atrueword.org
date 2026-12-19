@@ -71,7 +71,7 @@ final class Satire
 		wp_nonce_field( 'atw_satire_save', 'atw_satire_nonce' );
 		?>
 		<label><input type="checkbox" name="atw_is_satire" value="1" <?php checked( (bool) get_post_meta( $post->ID, self::META_KEY, true ) ); ?> /> <?php esc_html_e( 'Mark as satire', 'atw-core' ); ?></label>
-		<p class="description"><?php esc_html_e( 'Posts in the Satire category are labelled automatically.', 'atw-core' ); ?></p>
+		<p class="description"><?php esc_html_e( 'Posts in the Satire category are labeled automatically.', 'atw-core' ); ?></p>
 		<?php
 	}
 

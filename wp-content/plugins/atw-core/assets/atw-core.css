@@ -1,111 +1,195 @@
 /*
- * ATW Core components. Colours and fonts are custom properties so the child
- * theme can override them without editing this file. Palette from the ATW
- * design direction; fonts are expected to be self-hosted by the child theme.
+ * ATW Core components. Colors, fonts and shapes are custom properties so the
+ * child theme can override them without editing this file. Values follow the
+ * approved ATW style (navy and action blue, red only for buttons, claim IDs and
+ * the corrections count; Source Serif 4 headlines and body, Montserrat for
+ * labels and interface text). Fonts are self-hosted by the child theme.
  */
 :root {
-	/* INTERIM values (American think-tank direction: navy, white, red accent).
-	   Final palette and type come from the design thread; change them here only. */
-	--atw-primary: #0b2545;
-	--atw-primary-deep: #061a33;
-	--atw-accent: #b22234;
-	--atw-accent-text: #9b1c2c;
-	--atw-surface: #f4f6f9;
+	--atw-primary: #0a1f44;
+	--atw-primary-deep: #06162f;
+	--atw-action: #0a6ebd;
+	--atw-accent: #b31b1b;
+	--atw-accent-text: #b31b1b;
+	--atw-on-navy: #7fc4ec;
+	--atw-on-navy-soft: #c9d6e6;
+	--atw-notice-bg: #fff8e1;
+	--atw-notice-rule: #b58100;
+	--atw-surface: #f3f5f8;
 	--atw-paper: #ffffff;
-	--atw-text: #1b1f24;
-	--atw-muted: #5c6670;
-	--atw-radius: 10px;
-	--atw-radius-sm: 6px;
+	--atw-tint: #eaf1f7;
+	--atw-text: #2a2a2a;
+	--atw-heading: #06162f;
+	--atw-muted: #4b5b66;
+	--atw-rule: #c9d3dc;
+	--atw-rule-soft: #e1e7ec;
+	--atw-radius: 14px;
+	--atw-radius-panel: 16px;
+	--atw-radius-sm: 8px;
 	--atw-radius-pill: 999px;
-	--atw-gradient-primary: linear-gradient(135deg, #0b2545 0%, #13315c 55%, #1d4e89 100%);
-	--atw-gradient-accent: linear-gradient(135deg, #b22234 0%, #d43a4b 100%);
-	--atw-gradient-surface: linear-gradient(180deg, #ffffff 0%, #f4f6f9 100%);
-	--atw-rule: #d9dee5;
+	--atw-shadow: 0 1px 2px rgba(10, 31, 68, .06), 0 4px 16px rgba(10, 31, 68, .06);
+	--atw-gradient-primary: linear-gradient(135deg, #0a1f44 0%, #123268 55%, #1b4f8f 100%);
+	--atw-gradient-deep: linear-gradient(160deg, #0a1f44 0%, #06162f 100%);
+	--atw-gradient-accent: linear-gradient(135deg, #c62828 0%, #8e1414 100%);
+	--atw-serif: "Source Serif 4 Variable", "Source Serif 4", Georgia, "Times New Roman", serif;
+	--atw-display: var(--atw-serif);
+	--atw-sans: "Montserrat Variable", "Montserrat", system-ui, -apple-system, "Segoe UI", sans-serif;
 	--atw-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
-	--atw-sans: "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-	--atw-finding-supported: #2e6b3f;
-	--atw-finding-partial: #5b6b24;
-	--atw-finding-context: #8c5a00;
-	--atw-finding-translation: #7a2238;
-	--atw-finding-unsupported: #4a5560;
-	--atw-finding-contradicted: #8b1a1a;
-	--atw-finding-neutral: #5a5a5a;
-	--atw-finding-pending-text: #555;
-	--atw-finding-pending-border: #8a8a8a;
 	--atw-arabic-font: "Amiri", "Noto Naskh Arabic", "Scheherazade New", "Traditional Arabic", serif;
+	/* Arabic logo mark. The child theme points this at the licensed logo font when one is installed. */
+	--atw-logo-font: var(--atw-arabic-font);
+	/* Finding badges: tinted pill, dark text. Color is never the only signal; each badge has its label. */
+	--atw-finding-supported-bg: #d7e8d5;       --atw-finding-supported: #1f4d2b;
+	--atw-finding-partial-bg: #e6e9cf;         --atw-finding-partial: #4a5216;
+	--atw-finding-context-bg: #f6e3b4;         --atw-finding-context: #6b4a00;
+	--atw-finding-translation-bg: #f2d6da;     --atw-finding-translation: #7a1f2e;
+	--atw-finding-unsupported-bg: #e1e4e8;     --atw-finding-unsupported: #3a4350;
+	--atw-finding-contradicted-bg: #7a1f2e;    --atw-finding-contradicted: #ffffff;
+	--atw-finding-pending-text: #3d3d3d;       --atw-finding-pending-border: #5e5e5e;
 }
 
-/* Claim record */
-.atw-claim { margin: 0 0 2em; }
-.atw-claim__header { display: flex; flex-wrap: wrap; gap: .5em 1em; align-items: center; padding: .75em 1em; background: var(--atw-surface); border-left: 4px solid var(--atw-accent); margin-bottom: 1.5em; font-family: var(--atw-sans); font-size: .875em; }
-.atw-claim__ref { display: inline-block; font-family: var(--atw-mono); font-weight: 600; font-size: .875em; letter-spacing: .02em; color: var(--atw-primary); border: 1px solid var(--atw-accent); padding: .1em .45em; border-radius: 2px; }
-.atw-claim__answer { background: var(--atw-paper); border: 1px solid var(--atw-rule); border-top: 3px solid var(--atw-primary); padding: 1em 1.25em; margin: 0 0 1.75em; }
-.atw-claim__answer h2 { margin-top: 0; }
-.atw-claim__section { margin: 1.75em 0; }
-.atw-claim__section h2, .atw-claim__answer h2, .atw-revisions h2, .atw-stats h2, .atw-claim-list h2, .atw-endnotes h2, .atw-cite h2 { font-size: 1.2em; color: var(--atw-primary); border-bottom: 1px solid var(--atw-accent); padding-bottom: .25em; }
-.atw-claim__quote,
-.atw-claim .atw-claim__quote,
-.atw-claim-card .atw-claim__quote { border-left: 3px solid var(--atw-accent); margin: 0 0 .5em; padding: .5em 1em; background: var(--atw-surface); text-align: left; font-style: italic; }
-/* Doubled class beats themes that style every blockquote as a large pull quote. */
-.atw-claim .atw-claim__quote p,
-.atw-claim-card .atw-claim__quote p { font-family: inherit; font-size: 1em; line-height: 1.65; font-weight: 400; font-style: italic; text-transform: none; text-align: left; color: var(--atw-text); margin: 0 0 .5em; }
-.atw-claim__source { font-family: var(--atw-sans); font-size: .8125em; color: var(--atw-muted); display: flex; flex-wrap: wrap; gap: 1em; }
+/* ---------- Shared pieces ---------- */
+.atw-kicker { margin: 0; font-family: var(--atw-sans); font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--atw-muted); }
+.atw-note { font-family: var(--atw-sans); font-size: .8125em; color: var(--atw-muted); }
+.atw-notice { padding: .75em 1em; background: var(--atw-notice-bg); border-left: 4px solid var(--atw-notice-rule); border-radius: var(--atw-radius-sm); font-family: var(--atw-sans); font-size: .9em; }
+.atw-table-scroll { max-width: 100%; overflow-x: auto; }
 
-/* Finding badges: colour plus text label, never colour alone */
-.atw-finding { display: inline-block; padding: .15em .6em; border-radius: 2px; font-family: var(--atw-sans); font-size: .75em; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: #fff; background: var(--atw-finding-neutral); border: 1px solid transparent; }
-.atw-finding--supported { background: var(--atw-finding-supported); }
-.atw-finding--partially-supported { background: var(--atw-finding-partial); }
-.atw-finding--misleading-context { background: var(--atw-finding-context); }
-.atw-finding--translation-error { background: var(--atw-finding-translation); }
-.atw-finding--unsupported { background: var(--atw-finding-unsupported); }
-.atw-finding--contradicted-by-evidence { background: var(--atw-finding-contradicted); }
-.atw-finding--unresolved, .atw-finding--pending { background: transparent; color: var(--atw-finding-pending-text); border-color: var(--atw-finding-pending-border); }
+.atw-claim__ref, .atw-more__ref { display: inline-block; font-family: var(--atw-mono); font-weight: 500; font-size: .8125rem; letter-spacing: .02em; color: var(--atw-accent-text); border: 1px solid var(--atw-accent); padding: .15em .6em; border-radius: var(--atw-radius-pill); }
+.atw-more__ref { border: 0; padding: 0; color: var(--atw-on-navy); }
+
+.atw-finding { display: inline-block; padding: .25em .75em; border-radius: var(--atw-radius-pill); font-family: var(--atw-sans); font-size: .8125rem; font-weight: 600; line-height: 1.4; border: 1px solid transparent; background: var(--atw-finding-unsupported-bg); color: var(--atw-finding-unsupported); }
+.atw-finding--supported { background: var(--atw-finding-supported-bg); color: var(--atw-finding-supported); }
+.atw-finding--partially-supported { background: var(--atw-finding-partial-bg); color: var(--atw-finding-partial); }
+.atw-finding--misleading-context { background: var(--atw-finding-context-bg); color: var(--atw-finding-context); }
+.atw-finding--translation-error { background: var(--atw-finding-translation-bg); color: var(--atw-finding-translation); }
+.atw-finding--unsupported { background: var(--atw-finding-unsupported-bg); color: var(--atw-finding-unsupported); }
+.atw-finding--contradicted-by-evidence { background: var(--atw-finding-contradicted-bg); color: var(--atw-finding-contradicted); }
+.atw-finding--unresolved, .atw-finding--pending { background: transparent; color: var(--atw-finding-pending-text); border: 1px dashed var(--atw-finding-pending-border); }
+
+/* Satire: same palette as the rest of the site; one outlined label marks it. */
+.atw-satire-label { display: inline-block; padding: .2em .8em; border: 2px solid var(--atw-accent); border-radius: var(--atw-radius-pill); color: var(--atw-accent-text); background: transparent; font-family: var(--atw-sans); font-weight: 700; text-transform: uppercase; font-size: .75rem; letter-spacing: .2em; }
+.atw-closing-note { color: var(--atw-muted); }
+
+/* Arabic logo mark on a navy tile, used in the masthead lockup and "Prepared by". */
+.atw-mark { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto; height: 3.25rem; padding: 0 .9rem; border-radius: var(--atw-radius); background: var(--atw-gradient-primary); box-shadow: inset 0 -4px 0 var(--atw-accent); color: #fff; font-family: var(--atw-logo-font); font-size: 1.6rem; line-height: 1; }
+.atw-lockup { display: inline-flex; align-items: center; gap: .9rem; color: var(--atw-primary); text-decoration: none; }
+.atw-lockup:hover, .atw-lockup:focus { color: var(--atw-primary); text-decoration: none; }
+.atw-lockup__text { display: flex; flex-direction: column; }
+.atw-lockup .atw-wordmark { font-size: 1.6rem; line-height: 1; }
+.atw-lockup__tagline { margin-top: .35rem; font-family: var(--atw-sans); font-size: .75rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--atw-muted); }
+
+/* ---------- Claim report ---------- */
+.atw-report { margin: 0 0 2em; font-family: var(--atw-serif); }
+.atw-report__meta { display: flex; flex-wrap: wrap; gap: .5em .75em; align-items: center; font-family: var(--atw-sans); font-size: .8125rem; }
+.atw-report__dates { display: inline-flex; flex-wrap: wrap; gap: 0 .5em; color: var(--atw-muted); }
+.atw-report__dates > span + span::before { content: "·"; margin-right: .5em; }
+.atw-report__byline { margin: .75em 0 0; font-family: var(--atw-sans); font-size: .875rem; color: var(--atw-muted); }
+.atw-report__layout { display: flex; flex-wrap: wrap; gap: 3rem; margin-top: 2rem; }
+.atw-report__body { flex: 999 1 36rem; min-width: 0; }
+.atw-report__aside { flex: 1 1 15rem; min-width: 0; display: flex; flex-direction: column; gap: 1.5rem; font-family: var(--atw-sans); font-size: .9375rem; }
+@media (min-width: 1024px) { .atw-report__aside { position: sticky; top: 1.5rem; align-self: flex-start; } }
+
+.atw-report__claim, .atw-report__box, .atw-report__refs, .atw-report__toc, .atw-report__aside .atw-cite { background: var(--atw-paper); border: 1px solid var(--atw-rule); border-radius: var(--atw-radius); }
+.atw-report__claim { padding: 1.5rem 1.75rem; }
+.atw-report__claim .atw-claim__quote, .atw-report .atw-claim__quote { margin: .6rem 0 0; padding: 0; border: 0; background: none; font-family: var(--atw-serif); font-style: italic; font-size: 1.35em; line-height: 1.4; color: var(--atw-text); text-align: left; }
+.atw-report .atw-claim__quote p { margin: 0 0 .5em; font: inherit; color: inherit; text-transform: none; text-align: left; }
+.atw-claim__source { display: flex; flex-wrap: wrap; gap: .4em 1.25em; margin: .9rem 0 0; font-family: var(--atw-sans); font-size: .875rem; color: var(--atw-muted); }
+
+.atw-report__takeaways { margin-top: 1.5rem; padding: 1.5rem 1.75rem; background: var(--atw-tint); border-radius: var(--atw-radius); box-shadow: inset 0 4px 0 var(--atw-action); }
+.atw-report__takeaways h2 { margin: 0; font-family: var(--atw-sans); font-size: .8125rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--atw-primary); }
+.atw-report__takeaways ul { margin: .75rem 0 0; padding-left: 1.25rem; display: flex; flex-direction: column; gap: .6rem; }
+.atw-report__takeaways p:last-child { margin-bottom: 0; }
+
+.atw-report__chapter { margin: 2.5rem 0 .75rem; font-family: var(--atw-serif); font-size: 1.75rem; font-weight: 600; line-height: 1.2; letter-spacing: -.005em; color: var(--atw-heading); scroll-margin-top: 1.5rem; }
+.atw-report__num { color: var(--atw-action); }
+.atw-report__box { margin-top: 2rem; padding: 1.4rem 1.75rem; }
+.atw-report__box h3 { margin: 0; font-family: var(--atw-sans); font-size: .875rem; letter-spacing: .1em; text-transform: uppercase; color: var(--atw-primary); }
+.atw-report__refs { padding: 1rem 1.4rem; font-size: 1rem; line-height: 1.6; }
+.atw-report__refs summary { cursor: pointer; font-family: var(--atw-sans); font-size: .875rem; font-weight: 700; color: var(--atw-action); }
+.atw-report__refs .atw-endnotes h3 { font-family: var(--atw-sans); font-size: .8125rem; letter-spacing: .12em; text-transform: uppercase; color: var(--atw-muted); }
+
+.atw-report__reply { margin-top: 2rem; padding: 1.5rem 1.75rem; border-radius: var(--atw-radius-panel); background: var(--atw-gradient-deep); color: var(--atw-surface); font-size: 1.0625rem; }
+.atw-report__reply p { margin: 0; }
+.atw-report__reply strong { font-family: var(--atw-sans); color: var(--atw-on-navy-soft); }
+.atw-report__reply a { color: var(--atw-on-navy-soft); text-decoration: underline; }
+.atw-report__reply a:hover, .atw-report__reply a:focus-visible { color: #fff; }
+
+.atw-report__prepared { display: flex; gap: 1rem; align-items: center; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid var(--atw-rule); font-family: var(--atw-sans); font-size: .875rem; line-height: 1.5; }
+.atw-report__prepared p { margin: 0; }
+.atw-report__desk { font-weight: 700; color: var(--atw-primary); }
+.atw-report__unit { color: var(--atw-muted); }
+
+.atw-report__toc { padding: .5rem 0; }
+.atw-report__toc .atw-kicker { padding: .6rem 1.1rem; }
+.atw-report__toc ol { list-style: none; margin: 0; padding: 0; font-size: .875rem; }
+.atw-report__toc a { display: block; padding: .6rem 1.1rem; border-top: 1px solid var(--atw-rule-soft); color: var(--atw-primary); text-decoration: none; }
+.atw-report__toc a:hover, .atw-report__toc a:focus-visible { color: var(--atw-action); text-decoration: underline; }
+.atw-report__dossier { padding: 1.1rem; background: var(--atw-tint); border-radius: var(--atw-radius); }
+.atw-report__dossier a { display: block; margin-top: .4rem; font-weight: 700; font-size: 1.1rem; color: var(--atw-primary); text-decoration: none; }
+.atw-report__dossier a:hover, .atw-report__dossier a:focus-visible { color: var(--atw-action); text-decoration: underline; }
+
+/* "More in [series]" band */
+.atw-more { display: flex; flex-wrap: wrap; gap: 2rem; margin: 3rem 0 0; padding: 2.5rem 2rem; border-radius: var(--atw-radius-panel); background: var(--atw-gradient-primary); color: #fff; }
+.atw-more__head { flex: 1 1 14rem; }
+.atw-more__head .atw-kicker { color: var(--atw-on-navy); }
+.atw-more__head h2 { margin: .4rem 0 0; font-family: var(--atw-serif); font-weight: 600; font-size: 2rem; }
+.atw-more__head h2 a, .atw-more__list h3 a { color: #fff; text-decoration: none; }
+.atw-more__head h2 a:hover, .atw-more__list h3 a:hover, .atw-more__list h3 a:focus-visible { text-decoration: underline; }
+.atw-more__list { flex: 3 1 32rem; display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1.25rem; list-style: none; margin: 0; padding: 0; }
+.atw-more__list li { padding-top: .9rem; border-top: 1px solid rgba(255, 255, 255, .3); }
+.atw-more__list h3 { margin: .4rem 0 0; font-family: var(--atw-serif); font-size: 1.25rem; font-weight: 600; line-height: 1.25; }
+.atw-more__date { display: block; margin-top: .4rem; font-family: var(--atw-sans); font-size: .8125rem; color: var(--atw-on-navy-soft); }
 
 /* Arabic beside translation; Arabic first when stacked */
-.atw-compare__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5em; direction: rtl; }
-.atw-compare__en { direction: ltr; }
+.atw-compare__grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0; direction: rtl; background: var(--atw-paper); border: 1px solid var(--atw-rule); border-radius: var(--atw-radius); overflow: hidden; }
+.atw-compare__grid > div { padding: 1.25rem; }
+.atw-compare__grid > div + div { border-right: 1px solid var(--atw-rule-soft); }
+.atw-compare__en { direction: ltr; background: #eef3f9; }
 .atw-compare__grid > :only-child { grid-column: 1 / -1; }
 .atw-compare__ar, .atw-epigraph__ar, .atw-arabic { font-family: var(--atw-arabic-font); font-size: 1.35em; line-height: 1.9; text-align: right; }
-@media (max-width: 700px) { .atw-compare__grid { grid-template-columns: 1fr; } }
+@media (max-width: 700px) { .atw-compare__grid { grid-template-columns: 1fr; } .atw-compare__grid > div + div { border-right: 0; border-top: 1px solid var(--atw-rule-soft); } }
 
-/* Endnotes and citation */
+/* Endnotes, revision history and citation */
 .atw-noteref { font-family: var(--atw-sans); font-size: .7em; line-height: 0; }
-.atw-noteref a { text-decoration: none; padding: 0 .15em; }
+.atw-noteref a { text-decoration: none; padding: 0 .15em; color: var(--atw-action); }
 .atw-endnotes ol { font-size: .9em; }
 .atw-backref { text-decoration: none; margin-left: .25em; }
-.atw-cite { margin: 2em 0; padding: 1em 1.25em; background: var(--atw-surface); border: 1px solid var(--atw-rule); }
-.atw-cite h2 { margin-top: 0; }
-.atw-cite__text { font-family: var(--atw-sans); font-size: .875em; }
-.atw-cite__copy { font-family: var(--atw-sans); font-size: .8125em; background: var(--atw-primary); color: #fff; border: 0; padding: .4em .9em; cursor: pointer; }
-.atw-cite__copy:hover, .atw-cite__copy:focus { background: var(--atw-primary-deep); }
+.atw-revisions ol { list-style: none; margin: 0; padding: 0; font-family: var(--atw-sans); font-size: .875rem; background: var(--atw-paper); border-radius: var(--atw-radius-sm); }
+.atw-revisions li { padding: .6rem .75rem; border-bottom: 1px solid var(--atw-rule-soft); }
+.atw-revisions li:last-child { border-bottom: 0; }
+.atw-revisions time { display: inline-block; min-width: 9.5em; font-weight: 600; color: var(--atw-primary); }
+.atw-revisions h2, .atw-stats h2, .atw-claim-list h2, .atw-endnotes h2, .atw-cite h2 { font-family: var(--atw-sans); font-size: .8125rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--atw-primary); }
+.atw-cite { margin: 2em 0; padding: 1.1rem; background: var(--atw-paper); border: 1px solid var(--atw-rule); border-radius: var(--atw-radius); }
+.atw-cite h2 { margin: 0 0 .5rem; }
+.atw-report__aside .atw-cite { margin: 0; }
+.atw-cite__text { font-family: var(--atw-mono); font-size: .8125rem; line-height: 1.5; }
+.atw-cite__copy, .atw-claim-filter button { font-family: var(--atw-sans); font-size: .875rem; font-weight: 600; background: var(--atw-primary); color: #fff; border: 0; padding: .55em 1em; border-radius: var(--atw-radius-sm); cursor: pointer; }
+.atw-cite__copy:hover, .atw-cite__copy:focus-visible, .atw-claim-filter button:hover { background: var(--atw-primary-deep); }
 
 /* Lists, tables, dossiers */
-.atw-note { font-family: var(--atw-sans); font-size: .8125em; color: var(--atw-muted); }
-.atw-notice { padding: .75em 1em; background: #fff8e1; border-left: 4px solid var(--atw-accent); }
-.atw-facts dt { font-weight: 600; }
+.atw-facts dt { font-family: var(--atw-sans); font-weight: 600; }
 .atw-facts dd { margin: 0 0 .5em; }
-.atw-stats__list, .atw-counts { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5em 1.25em; font-family: var(--atw-sans); }
-.atw-counts strong { font-size: 1.6em; color: var(--atw-primary); display: block; }
-.atw-claim-list table, .atw-corrections { width: 100%; border-collapse: collapse; }
-.atw-claim-list th, .atw-claim-list td, .atw-corrections th, .atw-corrections td { text-align: left; padding: .5em; border-bottom: 1px solid var(--atw-rule); vertical-align: top; }
-.atw-claim-list th, .atw-corrections th { font-family: var(--atw-sans); font-size: .8125em; text-transform: uppercase; letter-spacing: .04em; color: var(--atw-muted); }
+.atw-stats__list, .atw-counts { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: .5em 1.5em; font-family: var(--atw-sans); color: var(--atw-muted); }
+.atw-counts strong { display: block; font-family: var(--atw-serif); font-weight: 600; font-size: 2.25rem; color: var(--atw-primary); }
+.atw-claim-list table, .atw-corrections { width: 100%; border-collapse: collapse; background: var(--atw-paper); }
+.atw-claim-list th, .atw-claim-list td, .atw-corrections th, .atw-corrections td { text-align: left; padding: .6em .75em; border-bottom: 1px solid var(--atw-rule-soft); vertical-align: top; }
+.atw-claim-list th, .atw-corrections th { font-family: var(--atw-sans); font-size: .75rem; text-transform: uppercase; letter-spacing: .1em; color: var(--atw-muted); border-bottom: 2px solid var(--atw-primary); }
 .atw-claim-filter { display: flex; flex-wrap: wrap; gap: .75em; align-items: flex-end; margin: 1em 0; font-family: var(--atw-sans); font-size: .875em; }
 .atw-claim-filter label { display: flex; flex-direction: column; gap: .25em; }
-.atw-claim-filter button { background: var(--atw-primary); color: #fff; border: 0; padding: .5em 1em; cursor: pointer; }
-.atw-claim-card { margin: 1.5em 0; padding: 1em 1.25em; background: var(--atw-paper); border: 1px solid var(--atw-rule); border-left: 4px solid var(--atw-accent); }
+.atw-claim-filter select { border-radius: var(--atw-radius-sm); }
+.atw-claim-card { margin: 1.5em 0; padding: 1.25rem 1.5rem; background: var(--atw-paper); border: 1px solid var(--atw-rule); border-radius: var(--atw-radius); box-shadow: var(--atw-shadow); }
 .atw-claim-card__meta { display: flex; gap: .75em; align-items: center; margin: 0 0 .5em; }
-.atw-org-tiles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1em; }
-.atw-org-tiles li { display: flex; flex-direction: column; gap: .35em; height: 100%; padding: 1em; background: var(--atw-paper); border: 1px solid var(--atw-rule); border-top: 3px solid var(--atw-primary); color: var(--atw-text); }
-.atw-org-tiles__name { margin: 0; font-size: 1.05em; }
+.atw-claim-card .atw-claim__quote { margin: 0 0 .5em; padding: 0 0 0 1em; border-left: 3px solid var(--atw-rule); background: none; font-style: italic; text-align: left; }
+.atw-claim-card .atw-claim__quote p { font: inherit; margin: 0; text-align: left; text-transform: none; }
+.atw-org-tiles { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: .75em; }
+.atw-org-tiles li { display: flex; justify-content: space-between; align-items: baseline; gap: .75em; padding: .9rem 1rem; background: var(--atw-paper); border-radius: var(--atw-radius); box-shadow: var(--atw-shadow); color: var(--atw-text); }
+.atw-org-tiles__name { margin: 0; font-family: var(--atw-serif); font-size: 1.05em; font-weight: 600; }
+.atw-org-tiles__count { font-family: var(--atw-sans); font-size: .8125em; color: var(--atw-muted); white-space: nowrap; }
 /* Cards: only the title is a link, and only the title reacts on hover. */
-.atw-org-tiles__name a, .atw-claim-card__title a { color: var(--atw-text); text-decoration: none; }
-.atw-org-tiles__name a:hover, .atw-org-tiles__name a:focus-visible, .atw-claim-card__title a:hover, .atw-claim-card__title a:focus-visible { color: var(--atw-accent); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; }
-.atw-claim-card__title { font-family: var(--atw-display, inherit); font-weight: 700; font-size: 1.1em; margin: 0 0 .5em; }
-.atw-org-tiles__count { font-family: var(--atw-sans); font-size: .8125em; color: var(--atw-muted); }
-
-/* Satire: same palette as the rest of the site; only the label marks it */
-.atw-satire-label { display: inline-block; padding: .25em .8em; border-radius: var(--atw-radius-pill, 999px); background: var(--atw-accent); color: #fff; font-family: var(--atw-sans); font-weight: 700; text-transform: uppercase; font-size: .7em; letter-spacing: .1em; }
-.atw-satire-disclaimer { margin-top: 2em; padding-top: .75em; border-top: 1px solid var(--atw-accent); font-style: italic; color: var(--atw-muted); }
+.atw-org-tiles__name a, .atw-claim-card__title a, .atw-updates__title a, .atw-latest a, .atw-ranked a { color: var(--atw-heading); text-decoration: none; }
+.atw-org-tiles__name a:hover, .atw-org-tiles__name a:focus-visible, .atw-claim-card__title a:hover, .atw-claim-card__title a:focus-visible,
+.atw-updates__title a:hover, .atw-updates__title a:focus-visible, .atw-latest a:hover, .atw-latest a:focus-visible, .atw-ranked a:hover, .atw-ranked a:focus-visible { color: var(--atw-action); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; }
+.atw-claim-card__title { font-family: var(--atw-serif); font-weight: 600; font-size: 1.2em; line-height: 1.25; margin: 0 0 .5em; }
 
 /* Epigraph */
 .atw-epigraph { text-align: center; margin: 2em auto; }
@@ -113,20 +197,91 @@
 .atw-epigraph__en { font-style: italic; color: var(--atw-text); }
 
 /* Formal document header on policy pages */
-.atw-docmeta { display: flex; flex-wrap: wrap; gap: .5em 2em; margin: 0 0 2em; padding: .9em 1.25em; background: var(--atw-surface); border-top: 3px solid var(--atw-primary); border-bottom: 1px solid var(--atw-rule); font-family: var(--atw-sans); font-size: .8125em; }
+.atw-docmeta { display: flex; flex-wrap: wrap; gap: .5em 2em; margin: 0 0 2em; padding: .9em 1.25em; background: var(--atw-paper); border: 1px solid var(--atw-rule); border-top: 3px solid var(--atw-primary); border-radius: var(--atw-radius); font-family: var(--atw-sans); font-size: .8125em; }
 .atw-docmeta > div { display: flex; flex-direction: column; }
-.atw-docmeta dt { text-transform: uppercase; letter-spacing: .06em; font-size: .85em; color: var(--atw-muted); }
+.atw-docmeta dt { text-transform: uppercase; letter-spacing: .1em; font-size: .85em; color: var(--atw-muted); }
 .atw-docmeta dd { margin: 0; font-weight: 600; color: var(--atw-text); }
 .atw-docmeta__ref { font-family: var(--atw-mono); color: var(--atw-primary); }
-.atw-paper__label { font-family: var(--atw-sans); text-transform: uppercase; letter-spacing: .06em; font-weight: 600; color: var(--atw-accent-text); }
+.atw-paper__label { font-family: var(--atw-sans); text-transform: uppercase; letter-spacing: .1em; font-weight: 700; color: var(--atw-action); }
+.atw-claim__header { display: flex; flex-wrap: wrap; gap: .5em 1em; align-items: center; margin-bottom: 1.5em; font-family: var(--atw-sans); font-size: .875em; }
 
-/* Rounded corners and gradients (interim; values are the tokens in :root) */
-.atw-claim__header, .atw-claim__answer, .atw-claim__quote, .atw-claim-card, .atw-cite, .atw-docmeta, .atw-notice, .atw-org-tiles li, .atw-claim-filter select { border-radius: var(--atw-radius); }
-.atw-claim__ref, .atw-cite__copy, .atw-claim-filter button { border-radius: var(--atw-radius-sm); }
-.atw-finding { border-radius: var(--atw-radius-pill); padding: .2em .75em; }
-.atw-claim__answer, .atw-claim-card, .atw-org-tiles li { background: var(--atw-gradient-surface); box-shadow: 0 1px 2px rgba(11, 37, 69, .06), 0 4px 12px rgba(11, 37, 69, .06); }
-.atw-docmeta { background: var(--atw-gradient-surface); }
-.atw-cite__copy, .atw-claim-filter button { background: var(--atw-gradient-primary); }
+/* ---------- Front-page and sidebar cues ---------- */
+.atw-dateline { margin: 0; font-family: var(--atw-sans); font-size: .8125rem; line-height: 1.5; color: inherit; }
+.atw-dateline__sep { margin: 0 .4em; opacity: .7; }
 
-/* Wide tables scroll sideways on their own instead of widening the page. */
-.atw-table-scroll { max-width: 100%; overflow-x: auto; }
+.atw-pills { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; font-family: var(--atw-sans); }
+.atw-pills__label { padding-right: 1rem; border-right: 1px solid var(--atw-rule); font-size: .8125rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--atw-primary); }
+.atw-pills ul { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+.atw-pills a { display: inline-block; padding: .35em .9em; border: 1px solid var(--atw-rule); border-radius: var(--atw-radius-pill); background: var(--atw-paper); font-size: .875rem; font-weight: 600; color: var(--atw-primary); text-decoration: none; }
+.atw-pills a:hover, .atw-pills a:focus-visible { border-color: var(--atw-action); color: var(--atw-action); }
+
+.atw-panel { margin: 0 0 1.5rem; font-family: var(--atw-sans); }
+.atw-panel__head { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; padding: .6rem 1rem; border-radius: var(--atw-radius-sm); background: var(--atw-gradient-primary); color: #fff; }
+.atw-panel__head h2 { margin: 0; font-family: var(--atw-sans); font-size: .875rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #fff; }
+.atw-panel__head a { font-size: .8125rem; font-weight: 600; color: #fff; text-decoration: none; }
+.atw-panel__head a:hover, .atw-panel__head a:focus-visible { text-decoration: underline; }
+.atw-latest ul, .atw-ranked ol, .atw-index ul { list-style: none; margin: 0; padding: 0; }
+.atw-latest li { display: grid; grid-template-columns: 3.5rem 1fr; gap: .75rem; padding: .7rem .25rem; border-bottom: 1px solid var(--atw-rule-soft); }
+.atw-latest time { font-size: .8125rem; color: var(--atw-muted); padding-top: .15em; }
+.atw-latest a, .atw-ranked a { font-family: var(--atw-serif); font-weight: 600; line-height: 1.3; }
+.atw-ranked li { display: flex; gap: .9rem; align-items: baseline; padding: .75rem .25rem; border-bottom: 1px solid var(--atw-rule-soft); }
+.atw-ranked__num { flex: 0 0 auto; font-family: var(--atw-serif); font-size: 1.4rem; font-weight: 600; color: var(--atw-action); }
+.atw-index { padding-bottom: .5rem; background: var(--atw-paper); border: 1px solid var(--atw-rule); border-radius: var(--atw-radius); overflow: hidden; }
+.atw-index .atw-panel__head { border-radius: 0; }
+.atw-index li { display: flex; justify-content: space-between; padding: .45rem 1rem; }
+.atw-index li::before { content: "◆"; margin-right: .6rem; font-size: .6rem; color: var(--atw-action); align-self: center; }
+.atw-index li a { flex: 1; font-family: var(--atw-serif); font-weight: 600; color: var(--atw-primary); text-decoration: none; }
+.atw-index li a:hover, .atw-index li a:focus-visible { color: var(--atw-action); text-decoration: underline; }
+.atw-index__count { font-size: .8125rem; color: var(--atw-muted); }
+
+.atw-updates ol { list-style: none; margin: 0; padding: 0; }
+.atw-updates li { padding: 1rem 0; border-bottom: 1px dashed var(--atw-rule); }
+.atw-updates p { margin: 0; }
+.atw-updates__head { font-family: var(--atw-sans); font-size: .8125rem; }
+.atw-updates__num { font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--atw-action); }
+.atw-updates__date { margin-left: .5em; font-style: italic; color: var(--atw-muted); }
+.atw-updates__title { margin-top: .3rem !important; font-family: var(--atw-serif); font-size: 1.15rem; font-weight: 600; line-height: 1.3; }
+.atw-updates__answers { margin-top: .25rem !important; font-family: var(--atw-sans); font-size: .8125rem; color: var(--atw-muted); }
+
+.atw-section-heading { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.25rem; margin: 2.5rem 0 1.25rem; }
+.atw-section-heading h2 { margin: 0; font-family: var(--atw-serif); font-size: 1.75rem; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; color: var(--atw-heading); min-width: 0; overflow-wrap: anywhere; }
+.atw-section-heading__rule { flex: 1 1 2rem; min-width: 2rem; height: 2px; background: var(--atw-primary); }
+.atw-section-heading__more { flex: 0 0 auto; font-family: var(--atw-sans); font-size: .875rem; font-weight: 700; color: var(--atw-action); text-decoration: none; }
+.atw-section-heading__more:hover, .atw-section-heading__more:focus-visible { text-decoration: underline; }
+
+/* ---------- Bundled modules, in ATW style ---------- */
+/* WP TOC: a contents panel at the top of long posts, pages and papers. */
+.wp-toc { margin: 0 0 2rem; padding: 1rem 1.4rem; background: var(--atw-paper); border: 1px solid var(--atw-rule); border-radius: var(--atw-radius); box-shadow: inset 0 4px 0 var(--atw-action); font-family: var(--atw-sans); font-size: .9375rem; }
+.wp-toc .wp-toc-title { font-family: var(--atw-sans); font-size: .8125rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--atw-primary); }
+.wp-toc .wp-toc-list a { color: var(--atw-primary); text-decoration: none; }
+.wp-toc .wp-toc-list a:hover, .wp-toc .wp-toc-list a:focus-visible { color: var(--atw-action); text-decoration: underline; }
+/* Read More Gate: the fold and its button use ATW colors and shapes. */
+.rmf-gate { --rmf-radius: var(--atw-radius-sm); --rmf-button-bg: var(--atw-primary); --rmf-button-text: #fff; --rmf-button-border: var(--atw-primary); --rmf-button-hover-bg: var(--atw-primary-deep); --rmf-button-hover-text: #fff; }
+.rmf-gate__button { font-family: var(--atw-sans); font-weight: 700; letter-spacing: .02em; }
+
+@media (prefers-reduced-motion: reduce) {
+	.atw-report__aside { position: static; }
+}
+
+/* --------------------------------------------------------------------------
+   Theme reset for ATW widgets. Newspaper styles every list and heading in
+   content areas with long selectors (.tagdiv-type ul li:not(...)...), which
+   would add gaps inside pills, panels and the report navigation. These rules
+   undo that inside ATW components only.
+   -------------------------------------------------------------------------- */
+:is(.atw-pills, .atw-panel, .atw-updates, .atw-report__toc, .atw-more, .atw-revisions) :is(ul, ol) {
+	margin: 0 !important;
+	padding: 0;
+}
+:is(.atw-pills, .atw-panel, .atw-updates, .atw-report__toc, .atw-more) li {
+	margin: 0 !important;
+	line-height: inherit;
+}
+:is(.atw-panel, .atw-updates) .atw-panel__head h2 { color: #fff; }
+.atw-updates li p, .atw-panel li p { margin-bottom: 0 !important; }
+.atw-more .atw-more__head h2, .atw-more .atw-more__head h2 a { color: #fff; }
+.atw-more .atw-more__list h3 a { color: #fff; }
+
+/* wpautop turns line breaks between shortcodes into <br>; hide those. */
+:is(.atw-lockup, .atw-dateline, .atw-pills, .atw-panel, .atw-section-heading, .atw-updates) + br { display: none; }
+p:has(> .atw-lockup) { margin-bottom: 1rem; }

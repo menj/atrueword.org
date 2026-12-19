@@ -19,7 +19,7 @@ final class OrganisationFields
 
 	public static function register(): void
 	{
-		( new MetaBox( 'atw_org_record', __( 'Organisation details', 'atw-core' ), ContentTypes::ORGANISATION, ClaimFields::META_PREFIX, self::fields() ) )->hook();
+		( new MetaBox( 'atw_org_record', __( 'Organization details', 'atw-core' ), ContentTypes::ORGANISATION, ClaimFields::META_PREFIX, self::fields() ) )->hook();
 	}
 
 	public static function abbreviation( int $org_id ): string

@@ -1,12 +1,13 @@
 <?php
 /**
  * Plugin Name:       ATW Core
- * Description:       Claim database, organisation dossiers, satire labelling and privacy safeguards for A True Word. Works with any theme.
- * Version:           0.1.0
+ * Description:       Claim database, organization dossiers, satire labeling, privacy safeguards, table of contents and read-more fold for A True Word. Works with any theme.
+ * Version:           0.2.0
  * Requires at least: 6.5
  * Requires PHP:      8.2
  * Author:            ATW Editorial Desk
- * License:           GPL-2.0-or-later
+ * License:           GPL-3.0-or-later
+ * License note:      GPL-3.0 because the bundled WP TOC module is GPL-3.0-or-later; see modules/README.md.
  * Text Domain:       atw-core
  */
 
@@ -18,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const VERSION     = '0.1.0';
+const VERSION     = '0.2.0';
 const PLUGIN_FILE = __FILE__;
 const PLUGIN_DIR  = __DIR__;
 
