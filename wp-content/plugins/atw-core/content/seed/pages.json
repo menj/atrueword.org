@@ -1,0 +1,248 @@
+{
+    "version": 1,
+    "items": [
+        {
+            "key": "page:manifesto",
+            "type": "page",
+            "slug": "manifesto",
+            "title": "Manifesto",
+            "content_file": "pages/manifesto.html",
+            "image": {
+                "commons": "United States Capitol west front"
+            }
+        },
+        {
+            "key": "page:about-us",
+            "type": "page",
+            "slug": "about-us",
+            "title": "About Us",
+            "content_file": "pages/about-us.html",
+            "image": {
+                "commons": "Library of Congress Main Reading Room"
+            }
+        },
+        {
+            "key": "page:our-founding-mythology",
+            "type": "page",
+            "slug": "our-founding-mythology",
+            "title": "Our Founding Mythology",
+            "parent": "page:about-us",
+            "content_file": "pages/founding-mythology.html",
+            "satire": true
+        },
+        {
+            "key": "page:our-charter",
+            "type": "page",
+            "slug": "our-charter",
+            "title": "Our Charter",
+            "parent": "page:about-us",
+            "content_file": "pages/charter.html",
+            "policy": {
+                "reference": "ATW-DOC-001",
+                "version": "1.0"
+            }
+        },
+        {
+            "key": "page:our-values",
+            "type": "page",
+            "slug": "our-values",
+            "title": "Our Values",
+            "parent": "page:about-us",
+            "content_file": "pages/values.html",
+            "policy": {
+                "reference": "ATW-DOC-002",
+                "version": "1.0"
+            }
+        },
+        {
+            "key": "page:vision-mission-objectives",
+            "type": "page",
+            "slug": "vision-mission-objectives",
+            "title": "Vision, Mission & Objectives",
+            "parent": "page:about-us",
+            "content_file": "pages/vision-mission.html",
+            "policy": {
+                "reference": "ATW-DOC-003",
+                "version": "1.0"
+            }
+        },
+        {
+            "key": "page:code-of-conduct",
+            "type": "page",
+            "slug": "code-of-conduct",
+            "title": "Code of Conduct",
+            "parent": "page:about-us",
+            "content_file": "pages/code-of-conduct.html",
+            "policy": {
+                "reference": "ATW-DOC-004",
+                "version": "1.0"
+            }
+        },
+        {
+            "key": "page:our-methodology",
+            "type": "page",
+            "slug": "our-methodology",
+            "title": "Our Methodology",
+            "parent": "page:about-us",
+            "content_file": "pages/methodology.html",
+            "policy": {
+                "reference": "ATW-DOC-005",
+                "version": "1.0"
+            },
+            "image": {
+                "commons": "Library of Congress card catalog"
+            }
+        },
+        {
+            "key": "page:our-intellectual-heritage",
+            "type": "page",
+            "slug": "our-intellectual-heritage",
+            "title": "Our Intellectual Heritage",
+            "parent": "page:about-us",
+            "content_file": "pages/intellectual-heritage.html"
+        },
+        {
+            "key": "page:editorial-anonymity",
+            "type": "page",
+            "slug": "editorial-anonymity",
+            "title": "Editorial Anonymity",
+            "parent": "page:about-us",
+            "content_file": "pages/editorial-anonymity.html",
+            "policy": {
+                "reference": "ATW-DOC-006",
+                "version": "1.0"
+            }
+        },
+        {
+            "key": "page:funding-independence",
+            "type": "page",
+            "slug": "funding-independence",
+            "title": "Funding & Independence",
+            "parent": "page:about-us",
+            "content_file": "pages/funding.html",
+            "policy": {
+                "reference": "ATW-DOC-007",
+                "version": "1.0"
+            }
+        },
+        {
+            "key": "page:our-headquarters",
+            "type": "page",
+            "slug": "our-headquarters",
+            "title": "Our Headquarters",
+            "parent": "page:about-us",
+            "content_file": "pages/headquarters.html",
+            "satire": true
+        },
+        {
+            "key": "page:organization-watch",
+            "type": "page",
+            "slug": "organization-watch",
+            "title": "Organization Watch",
+            "content_file": "pages/organization-watch.html",
+            "image": {
+                "commons": "National Archives Building Washington"
+            }
+        },
+        {
+            "key": "page:research-center",
+            "type": "page",
+            "slug": "research-center",
+            "title": "Research Center",
+            "content_file": "pages/research-center.html",
+            "image": {
+                "commons": "Thomas Jefferson Building Library of Congress interior"
+            }
+        },
+        {
+            "key": "page:claim-database",
+            "type": "page",
+            "slug": "claim-database",
+            "title": "Claim Database",
+            "parent": "page:research-center",
+            "content_file": "pages/claim-database.html"
+        },
+        {
+            "key": "page:bibliography",
+            "type": "page",
+            "slug": "bibliography",
+            "title": "Bibliography",
+            "parent": "page:research-center",
+            "content_file": "pages/bibliography.html"
+        },
+        {
+            "key": "page:glossary",
+            "type": "page",
+            "slug": "glossary",
+            "title": "Glossary",
+            "parent": "page:research-center",
+            "content_file": "pages/glossary.html"
+        },
+        {
+            "key": "page:transparency",
+            "type": "page",
+            "slug": "transparency",
+            "title": "Transparency",
+            "content_file": "pages/transparency.html",
+            "image": {
+                "commons": "United States Supreme Court Building"
+            }
+        },
+        {
+            "key": "page:editorial-standards",
+            "type": "page",
+            "slug": "editorial-standards",
+            "title": "Editorial Standards",
+            "parent": "page:transparency",
+            "content_file": "pages/editorial-standards.html",
+            "policy": {
+                "reference": "ATW-DOC-008",
+                "version": "1.0"
+            }
+        },
+        {
+            "key": "page:corrections-register",
+            "type": "page",
+            "slug": "corrections-register",
+            "title": "Corrections Register",
+            "parent": "page:transparency",
+            "content_file": "pages/corrections.html"
+        },
+        {
+            "key": "page:right-of-reply",
+            "type": "page",
+            "slug": "right-of-reply",
+            "title": "Right of Reply",
+            "parent": "page:transparency",
+            "content_file": "pages/right-of-reply.html",
+            "policy": {
+                "reference": "ATW-DOC-009",
+                "version": "1.0"
+            }
+        },
+        {
+            "key": "page:research-disclosures",
+            "type": "page",
+            "slug": "research-disclosures",
+            "title": "Research Disclosures",
+            "parent": "page:transparency",
+            "content_file": "pages/research-disclosures.html",
+            "policy": {
+                "reference": "ATW-DOC-010",
+                "version": "1.0"
+            }
+        },
+        {
+            "key": "page:site-privacy",
+            "type": "page",
+            "slug": "site-privacy",
+            "title": "Privacy Notice",
+            "parent": "page:transparency",
+            "content_file": "pages/privacy-notice.html",
+            "policy": {
+                "reference": "ATW-DOC-011",
+                "version": "1.0"
+            }
+        }
+    ]
+}

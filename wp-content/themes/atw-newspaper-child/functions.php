@@ -12,7 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-const VERSION = '0.2.0';
+const VERSION = '0.3.0';
 
 // Priority 11 claims the 'td-theme' handle for the parent stylesheet before
 // Newspaper (priority 1001) would point it at this child's style.css instead.

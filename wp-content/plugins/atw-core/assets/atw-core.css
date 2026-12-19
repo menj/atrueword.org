@@ -285,3 +285,67 @@
 /* wpautop turns line breaks between shortcodes into <br>; hide those. */
 :is(.atw-lockup, .atw-dateline, .atw-pills, .atw-panel, .atw-section-heading, .atw-updates) + br { display: none; }
 p:has(> .atw-lockup) { margin-bottom: 1rem; }
+
+/* --------------------------------------------------------------------------
+   Front page ([atw_homepage]) and picture cards
+   -------------------------------------------------------------------------- */
+.atw-home { font-family: var(--atw-sans); container-type: inline-size; }
+.atw-home__main { container-type: inline-size; min-width: 0; }
+.atw-home .atw-pills { margin: 0 0 1.75rem; padding: .75rem 1rem; border-radius: var(--atw-radius); background: var(--atw-tint); }
+.atw-home__grid { display: grid; gap: 2.5rem; }
+@container (min-width: 900px) { .atw-home__grid { grid-template-columns: minmax(0, 1fr) 320px; } }
+.atw-home__side { display: flex; flex-direction: column; gap: 1.5rem; }
+.atw-home__section { margin-top: 2.5rem; }
+.atw-home__section .atw-section-heading { margin-top: 0; }
+
+.atw-lead, .atw-card, .atw-series__card, .atw-feature__main, .atw-satire-card { overflow: hidden; border: 1px solid var(--atw-rule-soft); border-radius: var(--atw-radius-panel); background: var(--atw-paper); box-shadow: var(--atw-shadow); }
+.atw-lead figure, .atw-card figure, .atw-feature figure, .atw-satire-card figure, .atw-series__media { position: relative; margin: 0; }
+.atw-lead img, .atw-card img, .atw-feature img, .atw-satire-card img, .atw-series__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.atw-lead__media { aspect-ratio: 16 / 9; }
+.atw-credit { position: absolute; right: .6rem; bottom: .5rem; max-width: 70%; padding: .15rem .5rem; border-radius: var(--atw-radius-sm); background: rgba(6, 22, 47, .72); color: #fff; font-size: .6875rem; line-height: 1.4; }
+.atw-lead__body { padding: 1.5rem 1.75rem 1.75rem; }
+.atw-lead__title { margin: .4rem 0 .6rem; font-family: var(--atw-serif); font-size: clamp(1.75rem, 3vw, 2.5rem); font-weight: 600; line-height: 1.15; }
+.atw-lead__excerpt { margin: 0 0 .9rem; font-family: var(--atw-serif); font-size: 1.125rem; line-height: 1.6; color: var(--atw-text); }
+.atw-lead__byline, .atw-card__foot { margin: 0; font-size: .8125rem; color: var(--atw-muted); }
+
+.atw-cards { display: grid; gap: 1.25rem; }
+@container (min-width: 520px) { .atw-cards { grid-template-columns: repeat(var(--atw-cards-columns, 2), minmax(0, 1fr)); } }
+.atw-card { display: flex; flex-direction: column; border-radius: var(--atw-radius); }
+.atw-card__media, .atw-feature__media, .atw-satire-card__media { aspect-ratio: 16 / 9; }
+.atw-card__body { display: flex; flex: 1; flex-direction: column; gap: .5rem; padding: 1rem 1.15rem 1.15rem; }
+.atw-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; margin: 0; }
+.atw-card__title, .atw-feature__title, .atw-series__name, .atw-satire-card__title { margin: 0; font-family: var(--atw-serif); font-size: 1.25rem; font-weight: 600; line-height: 1.25; }
+.atw-card__foot { margin-top: auto; }
+
+:is(.atw-lead__title, .atw-card__title, .atw-feature__title, .atw-series__name, .atw-satire-card__title, .atw-feature__list) a { color: var(--atw-heading); text-decoration: none; }
+:is(.atw-lead__title, .atw-card__title, .atw-feature__title, .atw-series__name, .atw-satire-card__title, .atw-feature__list) a:hover,
+:is(.atw-lead__title, .atw-card__title, .atw-feature__title, .atw-series__name, .atw-satire-card__title, .atw-feature__list) a:focus-visible { color: var(--atw-action); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .15em; }
+
+.atw-series { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
+.atw-series__card { border-radius: var(--atw-radius); }
+.atw-series__media { height: 120px; }
+.atw-series__body { padding: .9rem 1rem 1rem; }
+.atw-series__name { font-size: 1.0625rem; }
+.atw-series__desc { margin: .35rem 0 0; font-size: .8125rem; line-height: 1.5; color: var(--atw-muted); }
+.atw-series__count { margin: .5rem 0 0; font-size: .75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--atw-action); }
+
+.atw-feature { display: grid; gap: 1.25rem; }
+@container (min-width: 600px) { .atw-feature { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); } }
+.atw-feature__main { border-radius: var(--atw-radius); }
+.atw-feature__main > div { display: flex; flex-direction: column; gap: .5rem; padding: 1rem 1.15rem 1.15rem; }
+.atw-feature__excerpt { margin: 0; font-family: var(--atw-serif); line-height: 1.6; }
+.atw-feature__list { list-style: none; margin: 0 !important; padding: 0; }
+.atw-feature__list li { display: flex; flex-direction: column; gap: .2rem; margin: 0 !important; padding: .85rem 0; border-bottom: 1px solid var(--atw-rule-soft); }
+.atw-feature__list a { font-family: var(--atw-serif); font-size: 1.0625rem; font-weight: 600; line-height: 1.3; }
+.atw-feature__list time { font-size: .8125rem; color: var(--atw-muted); }
+
+.atw-satire-card { display: grid; margin-top: 2.5rem; }
+@container (min-width: 600px) { .atw-satire-card { grid-template-columns: 2fr 3fr; } }
+.atw-satire-card__media { height: 100%; min-height: 150px; }
+.atw-satire-card__body { padding: 1.25rem 1.5rem; }
+.atw-satire-card__body .atw-kicker { display: flex; align-items: center; gap: .6rem; }
+.atw-satire-card__title { margin: .5rem 0; font-size: 1.5rem; }
+
+.atw-credits { list-style: none; margin: 0 !important; padding: 0; }
+.atw-credits li { display: flex; gap: 1rem; align-items: flex-start; margin: 0 0 1rem !important; font-family: var(--atw-sans); font-size: .875rem; }
+.atw-credits img { width: 96px; height: 64px; object-fit: cover; border-radius: var(--atw-radius-sm); }

@@ -1,0 +1,31 @@
+{
+    "version": 1,
+    "items": [
+        {
+            "key": "claim:cspii-0001",
+            "type": "atw_claim",
+            "title": "Short headline for the response",
+            "status": "draft",
+            "date": "2027-01-15",
+            "excerpt": "One-sentence answer shown as the short answer and on cards.",
+            "content_file": "claims/cspii-0001.html",
+            "series": ["Lost in Translation"],
+            "topics": ["Qur'an"],
+            "links": { "organisation_id": "organization:cspii" },
+            "meta": {
+                "original_claim": "The exact words of the claim being reviewed.",
+                "source_url": "https://example.org/the-original-article",
+                "publication_date": "2026-11-02",
+                "archived_source": "https://web.archive.org/web/2026/https://example.org/the-original-article",
+                "key_takeaways": "First takeaway.\nSecond takeaway.\nThird takeaway.",
+                "primary_evidence": "<p>The primary sources, quoted and cited.</p>",
+                "arabic_text": "",
+                "translation": "",
+                "counterarguments": "<p>The strongest case for the claim.</p>",
+                "finding": "translation-error",
+                "references": "<p>Full references.</p>"
+            },
+            "image": { "commons": "Quran manuscript", "alt": "A page from an early Qur'an manuscript" }
+        }
+    ]
+}

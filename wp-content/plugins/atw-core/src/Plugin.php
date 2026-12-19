@@ -29,6 +29,9 @@ final class Plugin
 		Satire::register();
 		Privacy::register();
 		Assets::register();
+		SeedSync::register();
+		SeedImages::register();
+		Home::register();
 		Setup::register();
 
 		if ( defined( 'WP_CLI' ) && WP_CLI ) {

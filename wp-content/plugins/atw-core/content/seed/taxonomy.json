@@ -1,0 +1,77 @@
+{
+    "version": 1,
+    "terms": {
+        "category": [
+            {
+                "name": "Critical Responses",
+                "children": [
+                    "Fact Checks",
+                    "Rebuttals",
+                    "Translation Audits",
+                    "Methodological Critiques",
+                    "Historical Corrections"
+                ]
+            },
+            {
+                "name": "Publications",
+                "children": [
+                    "Essays",
+                    "Book Reviews",
+                    "Investigative Reports",
+                    "Special Reports",
+                    "Statistical Audits"
+                ]
+            },
+            {
+                "name": "Satire",
+                "children": [
+                    "The Basement Dispatch",
+                    "Sheikh-Oil Financial Reports",
+                    "Ministry of Inconvenient Facts",
+                    "Institutional Announcements"
+                ]
+            }
+        ],
+        "atw_series": [
+            {
+                "name": "Lost in Translation",
+                "description": "Translation comparisons"
+            },
+            {
+                "name": "The Footnote They Forgot",
+                "description": "Citation audits"
+            },
+            {
+                "name": "Statistically Speaking",
+                "description": "Statistical methodology and reproducibility"
+            },
+            {
+                "name": "History Without the Hysteria",
+                "description": "Historical inquiry"
+            },
+            {
+                "name": "Anatomy of an Argument",
+                "description": "Logical and evidentiary analysis"
+            },
+            {
+                "name": "The Basement Dispatch",
+                "description": "Clearly labeled satire"
+            },
+            {
+                "name": "The Islamic Intellectual Tradition",
+                "description": "Positive exposition of Islamic thought"
+            }
+        ],
+        "atw_topic": [
+            "Tawhid",
+            "Jihad",
+            "Shariah",
+            "Political Islam",
+            "Caliphate",
+            "Dhimmah",
+            "Ummah",
+            "Islam and Governance",
+            "Islam and Civilisation"
+        ]
+    }
+}
