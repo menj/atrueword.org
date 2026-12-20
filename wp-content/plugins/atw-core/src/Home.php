@@ -79,7 +79,7 @@ final class Home
 			<div class="atw-hero__inner">
 				<div class="atw-hero__text">
 					<p class="atw-hero__kicker"><?php esc_html_e( 'Independent research · Primary sources · Public corrections', 'atw-core' ); ?></p>
-					<h2 class="atw-hero__title no-toc"><?php esc_html_e( 'Our identities are anonymous.', 'atw-core' ); ?><br><?php esc_html_e( 'Our evidence is not.', 'atw-core' ); ?></h2>
+					<h2 class="atw-hero__title no-toc"><?php esc_html_e( 'Truth without fear.', 'atw-core' ); ?><br><?php esc_html_e( 'Justice without compromise.', 'atw-core' ); ?></h2>
 					<p class="atw-hero__sub"><?php esc_html_e( 'We read the original texts. We examine the footnotes. We investigate the historical record. We publish our evidence.', 'atw-core' ); ?></p>
 				</div>
 				<div class="atw-hero__actions">

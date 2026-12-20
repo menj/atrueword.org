@@ -26,7 +26,7 @@ $links    = page_links(
 		<div class="atw-wrap atw-utility__row">
 			<div class="atw-utility__left">
 				<?php echo $has_core ? \ATW\Core\Cues::dateline() : ''; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped inside. ?>
-				<span class="atw-utility__strap"><?php esc_html_e( 'Anonymous authors. Verifiable sources. Inconvenient conclusions.', 'atw-newspaper-child' ); ?></span>
+				<span class="atw-utility__strap"><?php esc_html_e( 'Verifiable sources. Inconvenient conclusions.', 'atw-newspaper-child' ); ?></span>
 			</div>
 			<?php if ( $links !== array() ) : ?>
 				<nav class="atw-utility__links" aria-label="<?php esc_attr_e( 'Standards', 'atw-newspaper-child' ); ?>">

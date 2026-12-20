@@ -1,7 +1,7 @@
 === ATW Core ===
 Requires at least: 6.5
 Requires PHP: 8.2
-Stable tag: 0.4.0
+Stable tag: 0.4.1
 License: GPL-3.0-or-later (bundles WP TOC, Read More Gate and commons-image-dl; see modules/README.md)
 
 Claim database, organization dossiers, policy documents, satire labeling and privacy safeguards for A True Word. Theme-independent.
