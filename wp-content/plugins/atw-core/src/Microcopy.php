@@ -25,7 +25,7 @@ final class Microcopy
 			'editorial'         => 'No think-tank address was harmed in the production of this research.',
 			'corrections'       => 'Unlike our oil reserves, our mistakes are real.',
 			'tagline'           => 'Truth Without Fear. Justice Without Compromise.',
-			'secondary_tagline' => 'Anonymous Authors. Verifiable Sources. Inconvenient Conclusions.',
+			'secondary_tagline' => 'Verifiable Sources. Inconvenient Conclusions.',
 			'satire_label'      => 'Satire',
 			'satire_disclaimer' => 'The institutional mythology above is satire. Our published research, citations and editorial standards are not.',
 			'whereabouts'       => 'Our whereabouts are classified. Our sources are not.',

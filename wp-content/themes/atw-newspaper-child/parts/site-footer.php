@@ -33,7 +33,7 @@ $columns = array(
 	<div class="atw-wrap atw-footer__grid">
 		<div class="atw-footer__brand">
 			<p class="atw-wordmark"><?php echo esc_html( get_bloginfo( 'name' ) ); ?></p>
-			<p><?php esc_html_e( 'Anonymous authors. Verifiable sources. Inconvenient conclusions.', 'atw-newspaper-child' ); ?></p>
+			<p><?php esc_html_e( 'Verifiable sources. Inconvenient conclusions.', 'atw-newspaper-child' ); ?></p>
 		</div>
 		<?php if ( has_nav_menu( 'footer-menu' ) ) : ?>
 			<nav class="atw-footer__col" aria-label="<?php esc_attr_e( 'Footer', 'atw-newspaper-child' ); ?>">

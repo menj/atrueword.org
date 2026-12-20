@@ -102,18 +102,6 @@
             "content_file": "pages/intellectual-heritage.html"
         },
         {
-            "key": "page:editorial-anonymity",
-            "type": "page",
-            "slug": "editorial-anonymity",
-            "title": "Editorial Anonymity",
-            "parent": "page:about-us",
-            "content_file": "pages/editorial-anonymity.html",
-            "policy": {
-                "reference": "ATW-DOC-006",
-                "version": "1.0"
-            }
-        },
-        {
             "key": "page:funding-independence",
             "type": "page",
             "slug": "funding-independence",
