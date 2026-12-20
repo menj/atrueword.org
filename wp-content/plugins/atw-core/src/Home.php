@@ -39,20 +39,133 @@ final class Home
 	public static function homepage(): string
 	{
 		self::$shown = array();
-		$main = self::lead()
-			. self::block( __( 'Latest Responses', 'atw-core' ), self::cards( array( 'limit' => '4' ) ), self::archiveUrl( ContentTypes::CLAIM ), __( 'All responses', 'atw-core' ) )
-			. self::block( __( 'Research Series', 'atw-core' ), self::seriesCards(), '', '' )
-			. self::block( __( 'Analysis & Commentary', 'atw-core' ), self::feature(), self::categoryUrl( 'publications' ), __( 'All analysis', 'atw-core' ) )
-			. Cues::updates( array( 'limit' => '5' ) )
-			. self::satireCard();
+		$lead = self::lead();
+		$main = self::block( __( 'Latest Responses', 'atw-core' ), self::cards( array( 'limit' => '6' ) ), self::archiveUrl( ContentTypes::CLAIM ), __( 'All responses', 'atw-core' ) )
+			. self::block( __( 'Analysis & Commentary', 'atw-core' ), self::feature(), self::categoryUrl( 'publications' ), __( 'All commentary', 'atw-core' ) )
+			. Cues::updates( array( 'limit' => '3' ) );
 		$side = Cues::latest( array( 'limit' => '5' ), self::$shown )
 			. Cues::startHere()
-			. Cues::subjectIndex();
+			. Cues::subjectIndex( array( 'title' => __( 'Browse by Subject', 'atw-core' ) ) );
+		$series = self::seriesCards();
+		$watch  = self::organizationWatch();
+		$satire = self::satireCard();
 
 		return '<div class="atw-home">'
-			. Cues::topicPills()
+			. self::hero()
+			. self::stats()
+			. self::principles()
+			. ( $lead !== '' ? '<div class="atw-home__lead">' . $lead . self::findingsLegend() . '</div>' : '' )
 			. '<div class="atw-home__grid"><div class="atw-home__main">' . $main . '</div>'
-			. '<aside class="atw-home__side" aria-label="' . esc_attr__( 'More from A True Word', 'atw-core' ) . '">' . $side . '</aside></div></div>';
+			. '<aside class="atw-home__side" aria-label="' . esc_attr__( 'More from A True Word', 'atw-core' ) . '">' . $side . '</aside></div>'
+			. ( $series !== '' ? '<section class="atw-home__band">' . self::kickerHeading( __( 'Series', 'atw-core' ) ) . $series . '</section>' : '' )
+			. ( $watch . $satire !== '' ? '<div class="atw-home__band atw-home__pair">' . $watch . $satire . '</div>' : '' )
+			. '</div>';
+	}
+
+	/**
+	 * The full-width opening band: the site's promise, a claim search and the
+	 * methodology link. The front page's featured image, when set, shows behind it.
+	 */
+	public static function hero(): string
+	{
+		$front    = (int) get_option( 'page_on_front' );
+		$image_id = $front > 0 ? (int) get_post_thumbnail_id( $front ) : 0;
+		$image    = $image_id > 0 ? wp_get_attachment_image_url( $image_id, 'atw-wide' ) : false;
+		$credit   = $image_id > 0 ? self::credit( $image_id ) : '';
+		$method   = self::pageUrl( 'about-us/our-methodology' );
+		ob_start();
+		?>
+		<section class="atw-hero<?php echo $image ? ' atw-hero--photo' : ''; ?>"<?php echo $image ? ' style="--atw-hero-image:url(' . esc_url( $image ) . ')"' : ''; ?>>
+			<div class="atw-hero__inner">
+				<div class="atw-hero__text">
+					<p class="atw-hero__kicker"><?php esc_html_e( 'Independent research · Primary sources · Public corrections', 'atw-core' ); ?></p>
+					<h2 class="atw-hero__title no-toc"><?php esc_html_e( 'Our identities are anonymous.', 'atw-core' ); ?><br><?php esc_html_e( 'Our evidence is not.', 'atw-core' ); ?></h2>
+					<p class="atw-hero__sub"><?php esc_html_e( 'We read the original texts. We examine the footnotes. We investigate the historical record. We publish our evidence.', 'atw-core' ); ?></p>
+				</div>
+				<div class="atw-hero__actions">
+					<form class="atw-hero__search" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
+						<label class="screen-reader-text" for="atw-hero-s"><?php esc_html_e( 'Search claims', 'atw-core' ); ?></label>
+						<input id="atw-hero-s" type="search" name="s" placeholder="<?php esc_attr_e( 'Search claims, e.g. ATW-CSPII-0001', 'atw-core' ); ?>">
+						<button type="submit"><?php esc_html_e( 'Search', 'atw-core' ); ?></button>
+					</form>
+					<?php if ( $method !== '' ) : ?>
+						<a class="atw-hero__link" href="<?php echo esc_url( $method ); ?>"><?php esc_html_e( 'Read our methodology', 'atw-core' ); ?> <span aria-hidden="true">→</span></a>
+					<?php endif; ?>
+				</div>
+			</div>
+			<?php if ( $credit !== '' ) : ?><p class="atw-hero__credit"><?php echo esc_html( $credit ); ?></p><?php endif; ?>
+		</section>
+		<?php
+		return (string) ob_get_clean();
+	}
+
+	/**
+	 * Live counts of published records only. Nothing is estimated or rounded up;
+	 * the strip is left out until there is something to count.
+	 */
+	public static function stats(): string
+	{
+		$claims = (int) ( wp_count_posts( ContentTypes::CLAIM )->publish ?? 0 );
+		$orgs   = (int) ( wp_count_posts( ContentTypes::ORGANISATION )->publish ?? 0 );
+		if ( $claims === 0 && $orgs === 0 ) {
+			return '';
+		}
+		$audits = get_category_by_slug( 'translation-audits' );
+		$cells  = array(
+			array( $claims, __( 'claims documented', 'atw-core' ), false ),
+			array( $orgs, __( 'organization dossiers', 'atw-core' ), false ),
+			array( $audits instanceof \WP_Term ? (int) $audits->count : 0, __( 'translation audits', 'atw-core' ), false ),
+			array( count( RevisionLog::allEntries() ), __( 'corrections published, all public', 'atw-core' ), true ),
+		);
+		$out = '<ul class="atw-stats">';
+		foreach ( $cells as [ $count, $label, $is_correction ] ) {
+			$out .= '<li><strong' . ( $is_correction ? ' class="atw-stats__red"' : '' ) . '>' . esc_html( number_format_i18n( $count ) ) . '</strong><span>' . esc_html( $label ) . '</span></li>';
+		}
+		return $out . '</ul>';
+	}
+
+	/** Truth, Knowledge, Justice: the three principles from the charter mock-up. */
+	public static function principles(): string
+	{
+		$items = array(
+			array( 'الحق', __( 'Truth', 'atw-core' ), __( 'We publish what the evidence shows, including when it is inconvenient.', 'atw-core' ) ),
+			array( 'العلم', __( 'Knowledge', 'atw-core' ), __( 'We read the primary sources, in their original languages, before we write a word.', 'atw-core' ) ),
+			array( 'العدل', __( 'Justice', 'atw-core' ), __( 'We judge claims, never people, and offer every source a right of reply.', 'atw-core' ) ),
+		);
+		$out = '<section class="atw-principles">' . self::kickerHeading( __( 'Our Principles', 'atw-core' ) ) . '<div class="atw-principles__grid">';
+		foreach ( $items as [ $arabic, $name, $text ] ) {
+			$out .= '<div class="atw-principle"><p class="atw-principle__ar" lang="ar" dir="rtl">' . esc_html( $arabic ) . '</p><h3 class="atw-principle__name no-toc">' . esc_html( $name ) . '</h3><p>' . esc_html( $text ) . '</p></div>';
+		}
+		return $out . '</div></section>';
+	}
+
+	/** What each finding means, as the badges readers will meet on every response. */
+	public static function findingsLegend(): string
+	{
+		$out = '<aside class="atw-legend" aria-labelledby="atw-legend-title"><h2 class="atw-legend__title no-toc" id="atw-legend-title">' . esc_html__( 'Findings, explained', 'atw-core' ) . '</h2>'
+			. '<p>' . esc_html__( 'Every response grades one specific claim, never a whole organization or person.', 'atw-core' ) . '</p><p class="atw-legend__badges">';
+		foreach ( Finding::cases() as $finding ) {
+			$out .= ClaimRenderer::findingBadge( $finding ) . ' ';
+		}
+		$method = self::pageUrl( 'about-us/our-methodology' );
+		return $out . '</p>' . ( $method !== '' ? '<a class="atw-legend__more" href="' . esc_url( $method ) . '">' . esc_html__( 'How we grade claims', 'atw-core' ) . ' <span aria-hidden="true">→</span></a>' : '' ) . '</aside>';
+	}
+
+	/** Published dossiers with the number of published claims answered from each. */
+	public static function organizationWatch(): string
+	{
+		$orgs = get_posts( array( 'post_type' => ContentTypes::ORGANISATION, 'post_status' => 'publish', 'posts_per_page' => 8, 'orderby' => 'title', 'order' => 'ASC' ) );
+		if ( $orgs === array() ) {
+			return '';
+		}
+		$out = '<section class="atw-watch">' . self::kickerHeading( __( 'Organization Watch', 'atw-core' ) ) . '<ul class="atw-watch__list">';
+		foreach ( $orgs as $org ) {
+			$total = array_sum( DossierStats::counts( 'organisation_id', $org->ID ) );
+			$out  .= '<li><a href="' . esc_url( (string) get_permalink( $org ) ) . '">' . esc_html( get_the_title( $org ) ) . '</a><span>'
+				. esc_html( sprintf( /* translators: %d: number of claims */ _n( '%d claim', '%d claims', $total, 'atw-core' ), $total ) ) . '</span></li>';
+		}
+		$all = self::pageUrl( 'organization-watch' );
+		return $out . '</ul>' . ( $all !== '' ? '<a class="atw-watch__more" href="' . esc_url( $all ) . '">' . esc_html__( 'All dossiers', 'atw-core' ) . ' <span aria-hidden="true">→</span></a>' : '' ) . '</section>';
 	}
 
 	/** The newest sticky post, else the newest response or publication (never satire). */
@@ -306,6 +419,18 @@ final class Home
 			$atts['link_text'] = $link_text;
 		}
 		return '<section class="atw-home__section">' . Cues::sectionHeading( $atts ) . $body . '</section>';
+	}
+
+	private static function kickerHeading( string $title ): string
+	{
+		return '<h2 class="atw-kicker-heading no-toc">' . esc_html( $title ) . '</h2>';
+	}
+
+	/** The address of a published page, or '' so no link leads to a draft. */
+	private static function pageUrl( string $path ): string
+	{
+		$page = get_page_by_path( $path );
+		return $page instanceof \WP_Post && $page->post_status === 'publish' ? (string) get_permalink( $page ) : '';
 	}
 
 	private static function firstTerm( int $post_id, string $taxonomy ): ?\WP_Term

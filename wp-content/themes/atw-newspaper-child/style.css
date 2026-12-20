@@ -2,7 +2,7 @@
 Theme Name:   ATW Newspaper Child
 Description:  A True Word styling for the Newspaper theme: navy and action-blue palette, Source Serif 4 and Montserrat (self-hosted), rounded panels and the Libre Franklin wordmark. Satire uses the same palette, marked only by a small label. Features live in the ATW Core plugin.
 Template:     Newspaper
-Version: 0.3.0
+Version: 0.4.0
 Requires PHP: 8.2
 Author:       ATW Editorial Desk
 Text Domain:  atw-newspaper-child
@@ -487,4 +487,53 @@ summary:focus-visible {
 }
 
 /* Full-width template (front page). */
-.atw-full { padding-top: 24px; padding-bottom: 48px; }
+.atw-full { padding-top: 0; padding-bottom: 48px; overflow-x: clip; }
+.atw-full .td-container { box-sizing: border-box; width: auto; max-width: 1200px; padding-left: 24px; padding-right: 24px; }
+
+/* ---------- ATW header and footer drawn by the child theme ----------
+   parts/site-header.php and parts/site-footer.php. They replace Newspaper's
+   default header and sub-footer, which are hidden here; a Composer header or
+   footer template switches this off (see functions.php). */
+body.atw-native-header .tdc-header-wrap,
+body.atw-native-header.tagdiv-small-theme .td-header-wrap,
+body.atw-native-footer .td-footer-page { display: none; }
+
+.atw-wrap { box-sizing: border-box; max-width: 1200px; margin: 0 auto; padding-left: 24px; padding-right: 24px; }
+.atw-utility__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; padding-top: 8px; padding-bottom: 8px; }
+.atw-utility__left { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 14px; }
+.atw-utility .atw-dateline { font-size: 13px; }
+.atw-utility .atw-dateline__greg { font-weight: 600; color: #fff; }
+.atw-utility .atw-dateline__hijri { color: var(--atw-on-navy); }
+.atw-utility__strap { padding-left: 14px; border-left: 1px solid #4b6a93; }
+.atw-utility__links { display: flex; flex-wrap: wrap; gap: 6px 18px; }
+.atw-utility__strap, .atw-utility__links { font-size: 12px; }
+@media (max-width: 1240px) { .atw-utility__strap { display: none; } }
+.atw-utility__links a { text-decoration: none; }
+
+.atw-header__row { display: flex; align-items: center; padding-top: 20px; padding-bottom: 12px; }
+.atw-header .atw-lockup .atw-wordmark { font-size: 26px; }
+.atw-nav { padding-bottom: 14px; }
+.atw-nav__list { display: flex; flex-wrap: wrap; gap: 4px 28px; list-style: none; margin: 0 !important; padding: 0; }
+.atw-nav__list li { margin: 0 !important; }
+.atw-nav__list a { font-family: var(--atw-sans); font-size: 15px; font-weight: 700; color: var(--atw-primary); text-decoration: none; }
+.atw-nav__list a:hover,
+.atw-nav__list .current-menu-item > a { color: var(--atw-action); }
+@media (max-width: 767px) {
+	.atw-utility__strap { display: none; }
+	.atw-nav__list { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+	.atw-nav__list a { white-space: nowrap; }
+}
+
+.atw-focus-band { background: var(--atw-tint); border-bottom: 1px solid var(--atw-rule); }
+.atw-focus-band .atw-pills { padding: 10px 0; }
+.atw-focus-band .atw-pills__label { color: var(--atw-action); }
+
+.atw-footer { padding: 48px 0 40px; }
+.atw-footer__grid { display: grid; gap: 32px; }
+@media (min-width: 768px) { .atw-footer__grid { grid-template-columns: 2fr 1fr 1fr; } }
+.atw-footer__brand p { margin: 0 0 8px; color: var(--atw-on-navy-text); font-size: 14px; }
+.atw-footer__brand .atw-wordmark { font-size: 22px; letter-spacing: .04em; text-transform: none; }
+.atw-footer h2 { margin: 0 0 10px; font-family: var(--atw-sans); font-size: 14px; font-weight: 700; color: #fff; }
+.atw-footer ul { list-style: none; margin: 0 !important; padding: 0; }
+.atw-footer li { margin: 0 0 6px !important; font-size: 14px; }
+.atw-footer a { text-decoration: none; }
